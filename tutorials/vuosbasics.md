@@ -119,7 +119,7 @@ Please refer to the [man pages](/man/index.md) for the a detailed description of
 Submodules implement specific virtualizations of the type defined by their modules. Submodules name have the name of their module syllabus
 as a prefix. Some examples follow:
 
-* `vufuseext2` is the module of `vufuse` that supports the mounting of ext2/3/4 file systems.
+* `vufuse2fs` is the module of `vufuse` that supports the mounting of ext2/3/4 file systems.
 
 * `vudevpartx` is the module of `vudev` to mount a disk image and create virtual devices for its partitions.
 

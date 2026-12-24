@@ -24,7 +24,8 @@ This is the list of the packets:
 git python3 build-essential cmake make autogen
 autoconf libtool libcap-dev libattr1-dev libfuse-dev libwolfssl-dev
 libexecs-dev libmhash-dev libpam0g-dev libssl-dev netcat
-libfuse-dev e2fsprogs comerr-dev e2fslibs-dev xterm
+libfuse3-dev e2fsprogs comerr-dev libext2fs-dev xterm
+fuse2fs uuid-dev libblkid-dev
 udhcpc libpcap-dev libslirp-dev
 ```
 

@@ -7,9 +7,9 @@ users to run file systems implementation in user space. Using the device `/dev/f
 `fuse` virtualizes the Linux kernel support and provides the same protocol on `/dev/fuse`. Any FUSE filesystem implementation program runs _as-is_ on vuos using this module. There are notable differences:
 
 * VUOS `fuse` module does not require kernel code,
-* FUSE mounted file systems are _visible_ for all the processes while `vufuse` mounted
-file systems can be seen only by the processes running under the control of the `umvu`
-hypervisor.
+* file systems mounted using the FUSE support of the Linux kernel are _visible_ to all the
+processes, while file systems mounted using the VUOS `fuse` module can be seen only by the
+processes running under the control of the `umvu` hypervisor.
 
 Note: the name of this module is `fuse`. In the source code its name is `vudevfuse`.
 
@@ -33,7 +33,7 @@ The following shell session performs these steps:
 * unmount and remount the partition
 * show the contents of `/mnt/greetings`
 * unmount the partition
-* show that the file system, is correct
+* show that the file system is correct
 
 ```bash
 $$ vu_insmod fuse

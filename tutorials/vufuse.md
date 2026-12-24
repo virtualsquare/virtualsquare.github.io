@@ -8,9 +8,9 @@ users to run file systems implementation in user space. Using the device `/dev/f
 FUSE). There are notable differences:
 
 * `vufuse` does not require kernel code,
-* FUSE mounted file systems are _visible_ for all the processes while `vufuse` mounted
-file systems can be seen only by the processes running under the control of the `umvu`
-hypervisor.
+* file systems mounted using the FUSE support of the Linux kernel are _visible_ to all the
+processes, while file systems mounted using `vufuse` can be seen only by the
+processes running under the control of the `umvu` hypervisor.
 
 vuos provides two modules to support filesystems in userspace: `fuse` and `vufuse`.
 
@@ -19,7 +19,7 @@ vuos provides two modules to support filesystems in userspace: `fuse` and `vufus
 
 ## vufuse2fs: ext2/3/4 filesystems
 
-The submodule `vufuse2fs` supports ext2, etx3 and ext4 file systems.
+The submodule `vufuse2fs` supports ext2, ext3 and ext4 file systems.
 The source code repository of this submodule is at:
 [https://github.com/virtualsquare/vufuse2fs](https://github.com/virtualsquare/vufuse2fs).
 Based on `misc/fuse2fs.c` in [e2fsprogs](http://e2fsprogs.sourceforge.net).
@@ -34,7 +34,7 @@ The following shell session performs these steps:
 * unmount and remount the partition
 * show the contents of `/mnt/greetings`
 * unmount the partition
-* show that the file system, is correct
+* show that the file system is correct
 
 ```bash
 $$ vu_insmod vufuse
@@ -158,4 +158,4 @@ $$ vuumount /mnt
 ## Other file system types
 
 Note: ![wip](pictures/wip.png) we are currently porting the support for more file system
-types and we are working on the alignment with the latest developments of FUSE.
+types.

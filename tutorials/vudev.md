@@ -130,7 +130,7 @@ Writing inode tables: done
 Creating journal (4096 blocks): done
 Writing superblocks and filesystem accounting information: done
 
-$$ mount -t vufuse2fs -o rw,fakeroot /dev/hda2 /mnt
+$$ vumount -t vufuse2fs -o rw,fakeroot /dev/hda2 /mnt
 $$ ls /mnt
 lost+found
 $$
@@ -145,8 +145,8 @@ Let us suppose that the disk image is `/tmp/2020-05-27-raspios-buster-lite-armhf
 This is the recipe:
 ```
 $$ vu_insmod vudev vufuse
-$$ mount -t vudevpartx /tmp/2020-05-27-raspios-buster-lite-armhf.img /dev/hdp
-$$ mount -t vufusefatfs -o rw+ /dev/hdp1 /mnt
+$$ vumount -t vudevpartx /tmp/2020-05-27-raspios-buster-lite-armhf.img /dev/hdp
+$$ vumount -t vufusefatfs -o rw+ /dev/hdp1 /mnt
 $$ vi /mnt/config.txt 
 ... update the contents of config.txt
 $$ vuumount /mnt
