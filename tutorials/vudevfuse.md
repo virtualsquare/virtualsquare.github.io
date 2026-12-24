@@ -18,90 +18,6 @@ vuos provides two modules to support filesystems in userspace: `fuse` and `vufus
 * `fuse` (described in this page) is compatible with the file system implementations developed for Linux FUSE.
 * `vufuse` (described [here](vufuse.md)) requires the generation of a specific plugin (a shared library), it is faster.
 
-## fuse-ext2: ext2/3/4 filesystems
-
-This example uses `fuse-ext2`, an implementation of ext2/3/4 filesystems for FUSE.
-
-The following shell session performs these steps:
-
-* create an empty file named `img.ext2`
-* configure the file as an ext2 file system
-* mount the file system on `/mnt`
-* a list of `/mnt` shows that there is only the `lost+found` directory.
-* create the file /mnt/greetings in the ext2 file system,
-* unmount and remount the partition
-* show the contents of `/mnt/greetings`
-* unmount the partition
-* show that the file system, is correct
-
-Attention: Mounting a file system is a dangerous operation, valuable data could be lost
-in case of erroneous operations of software bugs. So `fuse-ext2` requires the flag `rw+`
-instead of the default `rw` to provide read-write access to the file system.
-Users must be aware of the dangers and voluntarily add that plus sign in the option.
-
-```bash
-$$ vu_insmod fuse
-$$ truncate -s 10M img.ext2
-$$ /sbin/mkfs.ext2 img.ext2
-mke2fs 1.45.6 (20-Mar-2020)
-Discarding device blocks: done
-Creating filesystem with 10240 1k blocks and 2560 inodes
-Filesystem UUID: 626b8bc8-4bb5-4240-a1e2-ca526c305a67
-Superblock backups stored on blocks:
-        8193
-
-Allocating group tables: done
-Writing inode tables: done
-Writing superblocks and filesystem accounting information: done
-
-$$ fuse-ext2 -o rw+ /home/user/img.ext2 /mnt
-$$ ls /mnt
-lost+found
-$$ echo ciao > /mnt/greetings
-$$ ls -l /mnt
-total 13
--rw-r--r-- 1 user user     5 Aug  7 14:13 greetings
-drwx------ 2 root root 12288 Aug  7 14:12 lost+found
-$$ cat /mnt/greetings
-ciao
-$$ vuumount /mnt/
-$$ ls /mnt
-$$ fuse-ext2 -o rw+ /home/user/img.ext2 /mnt
-$$ cat /mnt/greetings
-ciao
-$$ vuumount /mnt
-$$ /sbin/fsck.ext2 -f img.ext2
-e2fsck 1.45.6 (20-Mar-2020)
-Pass 1: Checking inodes, blocks, and sizes
-Pass 2: Checking directory structure
-Pass 3: Checking directory connectivity
-Pass 4: Checking reference counts
-Pass 5: Checking group summary information
-img.ext2: 12/2560 files (0.0% non-contiguous), 422/10240 blocks
-$$
-```
-
-The operation can be graphically represented as follows:
-
-![vufuseext exampe](pictures/vuos_vufuseext2.png)
-
-
-As a second and more realistic example let us mount the file system image `BusyBox-1.21.1-amd64-root_fs`
-that we have already introduces in section [VDE and Virtual Machines](vde_vm.md).
-
-This file is available in the
-[tutorial resource page](http://www.cs.unibo.it/~renzo/virtualsquare/tutorial_resources/).
-
-The following sequence of commands mounts that file system image on `/mnt/`.
-
-```bash
-$$ vu_insmod fuse
-$$ fuse-ext2 -o ro /home/user/BusyBox-1.21.1-amd64-root_fs /mnt
-$$ ls /mnt
-bin  dev  etc  linuxrc  lost+found  proc  root  sbin  sys  usr
-$$
-```
-
 ## fuse2fs: ext2/3/4 filesystems
 
 This example uses `fuse2fs`, an implementation of ext2/3/4 filesystems for FUSE provided by the
@@ -134,7 +50,7 @@ Allocating group tables: done
 Writing inode tables: done
 Writing superblocks and filesystem accounting information: done
 
-$$ fuse2fs -o fakeroot /home/user/img.ext2 /mnt
+$$ fuse2fs -o rw,fakeroot /home/user/img.ext2 /mnt
 $$ ls /mnt
 lost+found
 $$ echo ciao > /mnt/greetings
@@ -146,7 +62,7 @@ $$ cat /mnt/greetings
 ciao
 $$ vuumount /mnt/
 $$ ls /mnt
-$$ fuse2fs -o fakeroot /home/user/img.ext2 /mnt
+$$ fuse2fs -o rw,fakeroot /home/user/img.ext2 /mnt
 $$ cat /mnt/greetings
 ciao
 $$ vuumount /mnt
@@ -163,7 +79,7 @@ $$
 
 The operation can be graphically represented as follows:
 
-![vufuseext exampe](pictures/vuos_vufuseext2.png)
+![vufuse2fs example](pictures/vuos_vufuse2fs.png)
 
 As a second and more realistic example let us mount the file system image `BusyBox-1.21.1-amd64-root_fs`
 that we have already introduces in section [VDE and Virtual Machines](vde_vm.md).

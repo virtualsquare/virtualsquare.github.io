@@ -104,6 +104,9 @@ VUOS view based o.s.
  * [purelibc](https://github.com/virtualsquare/purelibc)
 A glibc overlay library for process self-virtualization
 
+ * [vufuse2fs](https://github.com/virtualsquare/vufuse2fs)
+vufuse module for ext2/ext3/ext4 file systems. Based on misc/fuse2fs.c in e2fsprogs.
+
  * [fusefatfs](https://github.com/virtualsquare/fusefatfs)
 mount FAT file systems using FUSE and VUOS/vufuse
 

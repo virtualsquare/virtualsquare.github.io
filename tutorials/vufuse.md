@@ -17,12 +17,12 @@ vuos provides two modules to support filesystems in userspace: `fuse` and `vufus
 * `fuse` (described [here](vudevfuse.md)) is compatible with the file system implementations developed for Linux FUSE.
 * `vufuse` (described in this page) requires the generation of a specific plugin (a shared library), it is faster.
 
-Warning: `vufuse` support is being updated from fuse2 to fuse3. Some examples of this tutorial
-could fail. We'll try to complete this migration as soon as possible.
+## vufuse2fs: ext2/3/4 filesystems
 
-## vufuseext2: ext2/3/4 filesystems
-
-The submodule `vufuseext2` supports ext2, etx3 and ext4 file systems.
+The submodule `vufuse2fs` supports ext2, etx3 and ext4 file systems.
+The source code repository of this submodule is at:
+[https://github.com/virtualsquare/vufuse2fs](https://github.com/virtualsquare/vufuse2fs).
+Based on `misc/fuse2fs.c` in [e2fsprogs](http://e2fsprogs.sourceforge.net).
 
 The following shell session performs these steps:
 
@@ -34,12 +34,7 @@ The following shell session performs these steps:
 * unmount and remount the partition
 * show the contents of `/mnt/greetings`
 * unmount the partition
-* show that the file syste, is correct
-
-Attention: Mounting a file system is a dangerous operation, valuable data could be lost
-in case of erroneous operations of software bugs. So `vufuseext2` requires the flag `rw+`
-instead of the default `rw` to provide read-write access to the file system.
-Users must be aware of the dangers and voluntarily add that plus sign in the option.
+* show that the file system, is correct
 
 ```bash
 $$ vu_insmod vufuse
@@ -56,7 +51,7 @@ Allocating group tables: done
 Writing inode tables: done
 Writing superblocks and filesystem accounting information: done
 
-$$ vumount -t vufuseext2 -o rw+ /home/user/img.ext2 /mnt
+$$ vumount -t vufuse2fs -o rw,fakeroot /home/user/img.ext2 /mnt
 $$ ls /mnt
 lost+found
 $$ echo ciao > /mnt/greetings
@@ -68,7 +63,7 @@ $$ cat /mnt/greetings
 ciao
 $$ vuumount /mnt/
 $$ ls /mnt
-$$ vumount -t vufuseext2 -o rw+ /home/user/img.ext2 /mnt
+$$ vumount -t vufuse2fs -o rw,fakeroot /home/user/img.ext2 /mnt
 $$ cat /mnt/greetings
 ciao
 $$ vuumount /mnt
@@ -85,7 +80,7 @@ $$
 
 The operation can be graphically represented as follows:
 
-![vufuseext exampe](pictures/vuos_vufuseext2.png)
+![vufuse2fs example](pictures/vuos_vufuse2fs.png)
 
 
 As a second and more realistic example let us mount the file system image `BusyBox-1.21.1-amd64-root_fs`
@@ -98,7 +93,7 @@ The following sequence of commands mounts that file system image on `/mnt/`.
 
 ```bash
 $$ vu_insmod vufuse
-$$ vumount -t vufuseext2 -o ro /home/user/BusyBox-1.21.1-amd64-root_fs /mnt
+$$ vumount -t vufuse2fs -o ro /home/user/BusyBox-1.21.1-amd64-root_fs /mnt
 $$ ls /mnt
 bin  dev  etc  linuxrc  lost+found  proc  root  sbin  sys  usr
 $$

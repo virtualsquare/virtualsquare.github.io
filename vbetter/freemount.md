@@ -18,13 +18,13 @@ virtual mount in `umvu`.
 
 The output of `mount` is:
 ```bash
-$ mount -t vufuseext2 /tmp/linux.img /mnt
+$ mount -t vufuse2fs /tmp/linux.img /mnt
 mount: only root can use "--types" option
 ```
 
 instead `busybox mount` returns:
 ```bash
-$ busybox mount -t vufuseext2 /tmp/linux.img /mnt
+$ busybox mount -t vufuse2fs /tmp/linux.img /mnt
 mount: permission denied (are you root?)
 ```
 
@@ -32,7 +32,7 @@ mount: permission denied (are you root?)
 
 We had to implement a more *permissive* mount:
 ```
-$ vumount -t vufuseext2 /tmp/linux.img /mnt
+$ vumount -t vufuse2fs /tmp/linux.img /mnt
 ```
 `vumount` can be used instead of `mount` (but it has less options).
 
@@ -40,7 +40,7 @@ Alternatively it if possible to *fake* root and use the standard tools:
 ```
 $ vu_insmod unrealuidgid
 $ vusu -
-# mount -t vufuseext2 /tmp/linux.img /mnt
+# mount -t vufuse2fs /tmp/linux.img /mnt
 ```
 
 # Please

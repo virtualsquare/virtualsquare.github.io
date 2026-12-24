@@ -17,7 +17,7 @@ a process can provide its own implementation of the system calls).
 
 where
 ----
-It is used in umvu to support nested virtualization. It is purelibc that permits to re-use libraries like e2fslib in vufuseext2 on virtual resources.
+It is used in umvu to support nested virtualization. It is purelibc that permits to re-use libraries like e2fslib in vufuse2fs on virtual resources.
 The implementation of this feature in umvu is in the [`vu_nested.c` file](https://github.com/virtualsquare/vuos/blob/master/umvu/src/vu_nesting.c).
 
 <!--references:-->

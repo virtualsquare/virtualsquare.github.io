@@ -47,7 +47,7 @@ Allocating group tables: done
 Writing inode tables: done
 Writing superblocks and filesystem accounting information: done
 
-$$ vumount -t vufuseext2 -o rw+ /dev/ramdisk /mnt
+$$ vumount -t vufuse2fs -o rw,fakeroot /dev/ramdisk /mnt
 $$ ls /mnt
 lost+found
 $$
@@ -130,7 +130,7 @@ Writing inode tables: done
 Creating journal (4096 blocks): done
 Writing superblocks and filesystem accounting information: done
 
-$$ mount -t vufuseext2 -o rw+ /dev/hda2 /mnt
+$$ mount -t vufuse2fs -o rw,fakeroot /dev/hda2 /mnt
 $$ ls /mnt
 lost+found
 $$
