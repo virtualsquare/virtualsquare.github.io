@@ -111,7 +111,7 @@ vufuse module for ext2/ext3/ext4 file systems. Based on misc/fuse2fs.c in e2fspr
 mount FAT file systems using FUSE and VUOS/vufuse
 
  * [vufusearchive](https://github.com/virtualsquare/vufusearchive)
-A `vufuse module based on libarchive: it supports tar/zip/iso (including compressed archives)
+A `vufuse` module based on libarchive: it supports tar/zip/iso (including compressed archives). Experimental.
 
  * [vunetioth](https://github.com/virtualsquare/vunetioth) A VUOS vunet module for libioth.
 

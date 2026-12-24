@@ -126,7 +126,13 @@ $$ vuumount/mnt
 
 ## vufusearchive: iso, tar, zip (including compressed archives)
 
-In this exammple the iso image `alpine-virt-3.12.0_rc5-x86_64.iso` is mounted on `/mnt`:
+Note: `vufusearchive` is **experimental**, it is provided on a best-effort basis:
+it is not reentrant (mount only one archive at a time) and it can modify the
+archive (mount it read-only, `-o ro`, as in the following examples,
+unless you have a backup copy).
+See its [repository](https://github.com/virtualsquare/vufusearchive).
+
+In this example the iso image `alpine-virt-3.12.0_rc5-x86_64.iso` is mounted on `/mnt`:
 
 ```bash
 $$ vu_insmod vufuse
