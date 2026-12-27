@@ -97,5 +97,6 @@
 * V² internals
   * **VUOS**
   * [vufs: VUOS virtual filesystem](/internals/vufs.md)
+  * [FUSE performance: vufuse and fuse](/internals/fuse_performance.md)
 
 * [*old v2 site*](http://wiki.v2.cs.unibo.it)
