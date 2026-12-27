@@ -4,194 +4,252 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of STROPT</TITLE>
 </HEAD><BODY>
 <H1>STROPT</H1>
-Section: C Library Functions (3)<BR>Updated: August 2022<BR><A HREF="#index">Index</A>
+Section: Library Functions Manual (3)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
 
-stropt, stroptx, stropt2buf, stropt2str - Parse options from a string (it supports quotation, option arguments)
+stropt, stroptx, stropt2buf, stropt2str - Parse options from a string
+(it supports quotation, option arguments)
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<B>#include &lt;<A HREF="file:///usr/include/stropt.h">stropt.h</A>&gt;</B>
+#include *stropt.h*
 <P>
 
-<B>int stropt(const char *</B><I>input</I><B>, char **</B><I>tags</I><B>, char **</B><I>args</I><B>, char *</B><I>buf</I><B>);</B>
+int stropt(const char *input, char **tags, char **args, char *buf);
 <P>
 
-<B>int stroptx(const char *</B><I>input</I><B>, char *</B><I>features</I><B>, char *</B><I>sep</I><B>, int</B> <I>flags</I><B>, char **</B><I>tags</I><B>, char **</B><I>args</I><B>, char *</B><I>buf</I><B>);</B>
+int stroptx(const char *input, char *features, char *sep, int
+flags,  char **tags, char **args, char *buf);
 <P>
 
-<B>char *stropt2buf(void *</B><I>buf</I><B>, size_t</B> <I>size</I><B>, char **</B><I>tags</I><B>, char **</B><I>args</I><B>, char</B> <I>sep</I><B>, char</B> <I>eq</I><B>);</B>
+char *stropt2buf(void *buf, size_t
+size, char **tags, char **args, char
+sep, char eq);
 <P>
 
-<B>char *stropt2str(char **</B><I>tags</I><B>, char **</B><I>args</I><B>, char</B> <I>sep</I><B>, char</B> <I>eq</I><B>);</B>
+char *stropt2str(char **tags, char **args, char
+sep, char eq);
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-This small library parses a list of options from a string. Options can be separated by spaces, commas, semicolons, tabs or new line. (e.g. <I>uppercase,bold,underlined</I> ). Options may have arguments (e.g. <I>ro,noatime,uid=0,gid=0</I> ). It is possible to protect symbols and spaces using quote, double quote and backslash (e.g. <I>values='1,2,3,4',equal=\=</I> )
+This small library parses a list of options from a string.
+Options can be separated by spaces, commas, semicolons, tabs or new
+line.
+(e.g.&nbsp;uppercase,bold,underlined ).
+Options may have arguments (e.g.&nbsp;ro,noatime,uid=0,gid=0 ).
+It is possible to protect symbols and spaces using quote, double quote
+and backslash (e.g.&nbsp;values=`1,2,3,4',equal=\= )
 <DL COMPACT>
-<DT><B>stropt</B><DD>
-This function parses a list of options from the string <I>input</I>. Options can be separated by commas, semicolons, tabs or new lines. Options may have arguments in the form <I>keyword=value</I>. <I>buf</I> is a temporary buffer, it must have the same size of the <I>input</I> string (including the NULL terminator). <I>tags</I> and <I>args</I> are the resulting arrays of options and arguments respectively. Both <I>tags</I> and <I>args</I> have one NULL terminator element at the end. When an option has not an argument the corresponding <I>args</I> element is NULL. For example if <I>input</I> is &quot;font=12,typeface=bodoni,italic&quot;, <I>tags[0]</I>=&quot;font&quot;, <I>tags[1]</I>=&quot;typeface&quot;, <I>tags[2]</I>=&quot;italic&quot;, <I>tags[3]</I>=NULL, <I>args[0]</I>=&quot;12&quot;, <I>args[1]</I>=&quot;bodoni&quot;, <I>args[2]</I>=NULL, <I>args[3]</I>=NULL.
+<DT>stropt<DD>
+This function parses a list of options from the string input.
+Options can be separated by commas, semicolons, tabs or
+new lines.
+Options may have arguments in the form keyword=value.
+buf is a temporary buffer, it must have the same size
+of the input string (including the NULL terminator).
+tags and args are the resulting
+arrays of options and arguments respectively.
+Both tags and args have one NULL terminator element
+at the end.
+When an option has not an argument the corresponding args
+element is NULL.
+For example if input is
+"font=12,typeface=bodoni,italic",
+tags[0]="font", tags[1]="typeface",
+tags[2]="italic",
+tags[3]=NULL, args[0]="12",
+args[1]="bodoni", args[2]=NULL,
+args[3]=NULL.
 <DT><DD>
-When <B>stropt</B> is called with <I>tags</I>, <I>args</I>, and <I>buf</I> set to <B>NULL</B>, it parses the input, counting the options. The return value can be used to allocate suitable arrays for <I>tags</I> and <I>args</I>.
+When stropt is called with tags, args,
+and buf set to NULL, it parses the input, counting
+the options.
+The return value can be used to allocate suitable arrays for
+tags and args.
 <DT><DD>
-It is possible to use the same variable as <I>input</I> and <I>buffer</I>. In this case the original value of <I>input</I> is overwritten.
-<DT><B>stroptx</B><DD>
-This is a more configurable extension of <B>stropt</B>. Arguments having the same names as in <B>stropt</B> have the same meaning as explained above.
+It is possible to use the same variable as input and
+buffer.
+In this case the original value of input is overwritten.
+<DT>stroptx<DD>
+This is a more configurable extension of stropt.
+Arguments having the same names as in stropt have the same
+meaning as explained above.
 <DT><DD>
-The string <I>features</I> permits one to enable/disable some of the standard features. Each feature corresponds to a mnemonic character, when the character is in the <I>features</I> string the feature is enabled:
+The string features permits one to enable/disable some of the
+standard features.
+Each feature corresponds to a mnemonic character, when the character is
+in the features string the feature is enabled:
 <DT><DD>
-<B>'</B>: single quoting,
+': single quoting,
 <DT><DD>
-<B>&quot;</B>: double quoting,
+&quot;: double quoting,
 <DT><DD>
-<B>\</B>: character escape,
+\: character escape,
 <DT><DD>
-<B>\n</B>:input in several lines,
+\n:input in several lines,
 <DT><DD>
-<B>=</B>: allow arguments,
+=: allow arguments,
 <DT><DD>
-<B>#</B>: support comments.
+#: support comments.
 <DT><DD>
-If <I>features</I> is NULL all the features are enabled, when <I>features</I> is an empty string all features are disabled.
+If features is NULL all the features are enabled, when
+features is an empty string
+all features are disabled.
 <DT><DD>
-All the characters included in <I>sep</I> are considered as option separators. If <I>sep</I> is NULL, the default value is &quot; \t;,&quot;.
+All the characters included in sep are considered as option
+separators.
+If sep is NULL, the default value is
+" ,".
 <DT><DD>
-The <I>flag</I> argument may include the bitwise OR of any of the following flag values:
+The flag argument may include the bitwise OR of any of the
+following flag values:
 <DT><DD>
-<B>STROPTX_KEEP_QUOTATION_MARKS_IN_TAGS</B>: preserve the quotation marks in tags,
+STROPTX_KEEP_QUOTATION_MARKS_IN_TAGS: preserve the quotation
+marks in tags,
 <DT><DD>
-<B>STROPTX_KEEP_QUOTATION_MARKS_IN_ARGS</B>: preserve the quotation marks in args,
+STROPTX_KEEP_QUOTATION_MARKS_IN_ARGS: preserve the quotation
+marks in args,
 <DT><DD>
-<B>STROPTX_KEEP_QUOTATION_MARKS</B>: shortcut for <B>STROPTX_KEEP_QUOTATION_MARKS_IN_TAGS | STROPTX_KEEP_QUOTATION_MARKS_IN_ARGS</B>
+STROPTX_KEEP_QUOTATION_MARKS: shortcut for
+STROPTX_KEEP_QUOTATION_MARKS_IN_TAGS | STROPTX_KEEP_QUOTATION_MARKS_IN_ARGS
 <DT><DD>
-<B>STROPTX_ALLOW_MULTIPLE_SEP</B>: when it is not set, a sequence of separators is processed as a single separator, when it is set each sequence of two separators means an empty field in between.
+STROPTX_ALLOW_MULTIPLE_SEP: when it is not set, a sequence of
+separators is processed as a single separator, when it is set
+each sequence of two separators means an empty field in between.
 <DT><DD>
-<B>STROPTX_NEWLINE_TAGS</B>: when set each new line is encoded as a tag &quot;\n&quot;.
-<DT><B>stropt2buf</B><DD>
-This function re-encodes an array of options (and an array of arguments) in a string. It is the inverse function of of <B>stropt</B>. Given a buffer <I>buf</I> of size <I>size</I>, the array of options <I>tags</I> with their corresponding values in the array <I>args</I> is encoded using the separator character <I>sep</I> and the assignment character <I>eq</I>.
+STROPTX_NEWLINE_TAGS: when set each new line is encoded as a
+tag "".
+<DT>stropt2buf<DD>
+This function re-encodes an array of options (and an array of
+arguments) in a string.
+It is the inverse function of of stropt.
+Given a buffer buf of size size, the array of
+options tags with their corresponding values in the array
+args
+is encoded using the separator character sep and the
+assignment character eq.
 <DT><DD>
-Elements whose option tag (element of <I>tags</I>) value is <B>STROPTX_DELETED_TAG</B> are omitted in output.
-<DT><B>stropt2str</B><DD>
-This is the sibling function of <B>stropt2buf</B>. It uses dynamically allocated memory instead of a buffer provided by the caller. The resulting string must be deallocated using <A HREF="/#/man/man3/free.3.html">free</A>(3).
+Elements whose option tag (element of tags) value is
+STROPTX_DELETED_TAG are omitted in output.
+<DT>stropt2str<DD>
+This is the sibling function of stropt2buf.
+It uses dynamically allocated memory instead of a buffer provided
+by the caller.
+The resulting string must be deallocated using <A HREF="/#/man/man3/free.3.html">free</A>(3).
 </DL>
 <A NAME="lbAE">&nbsp;</A>
 <H2>RETURN VALUE</H2>
 
-<DL COMPACT>
-<DT>&bull;<DD>
-<B>stropt</B> and <B>stroptx</B> return the number of options + 1.
-<DT>&bull;<DD>
-<B>stropt2buf</B> and <B>stropt2str</B> return the resulting string.
-<DT><DD>
-</DL>
+stropt and stroptx return the number of options +
+1.
+<P>
+
+stropt2buf and stropt2str return the resulting
+string.
 <A NAME="lbAF">&nbsp;</A>
 <H2>EXAMPLES</H2>
 
-The following function lists the option tags and arguments (without modyfying the input string).
+The following function lists the option tags and arguments (without
+modyfying the input string).
 <DL COMPACT>
 <DT><DD>
-<PRE>
-void parse_args(char *input) {
-  int tagc = stropt(input, NULL, NULL, NULL);
-  if(tagc &gt; 0) {
-    char buf[strlen(input)+1];
-    char *tags[tagc];
-    char *args[tagc];
-    stropt(input, tags, args, buf);
-    for (int i=0; i&lt;tagc; i++)
-      printf(&quot;%s = %s\n&quot;,tags[i], args[i]);
-  }
-}
-</PRE>
 
-<DT><DD>
+void parse_args(char *input) {
+<BR>&nbsp;&nbsp;int&nbsp;tagc&nbsp;=&nbsp;stropt(input,&nbsp;NULL,&nbsp;NULL,&nbsp;NULL);
+<BR>&nbsp;&nbsp;if(tagc&nbsp;*&nbsp;0)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;buf[strlen(input)+1];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*tags[tagc];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*args[tagc];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;stropt(input,&nbsp;tags,&nbsp;args,&nbsp;buf);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int&nbsp;i=0;&nbsp;i*tagc;&nbsp;i++)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s&nbsp;=&nbsp;%s\n&quot;,tags[i],&nbsp;args[i]);
+<BR>&nbsp;&nbsp;}
+}
+
 </DL>
 <P>
 
-it is possible to use the same input string as the buffer for parsing (the value of the input string gets lost in this way).
+it is possible to use the same input string as the buffer for parsing
+(the value of the input string gets lost in this way).
 <DL COMPACT>
 <DT><DD>
-<PRE>
-void parse_args(char *input) {
-  int tagc = stropt(input, NULL, NULL, NULL);
-  if(tagc &gt; 0) {
-    char *tags[tagc];
-    char *args[tagc];
-    stropt(input, tags, args, input);
-    for (int i=0; i&lt;tagc; i++)
-      printf(&quot;%s = %s\n&quot;,tags[i], args[i]);
-  }
-}
-</PRE>
 
-<DT><DD>
+void parse_args(char *input) {
+<BR>&nbsp;&nbsp;int&nbsp;tagc&nbsp;=&nbsp;stropt(input,&nbsp;NULL,&nbsp;NULL,&nbsp;NULL);
+<BR>&nbsp;&nbsp;if(tagc&nbsp;*&nbsp;0)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*tags[tagc];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*args[tagc];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;stropt(input,&nbsp;tags,&nbsp;args,&nbsp;input);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int&nbsp;i=0;&nbsp;i*tagc;&nbsp;i++)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s&nbsp;=&nbsp;%s\n&quot;,tags[i],&nbsp;args[i]);
+<BR>&nbsp;&nbsp;}
+}
+
 </DL>
 <P>
 
 when options to parse have no arguments, args can be set to NULL.
 <DL COMPACT>
 <DT><DD>
-<PRE>
-void parse_args(char *input) {
-  int tagc = stropt(input, NULL, NULL, NULL);
-  if(tagc &gt; 0) {
-    char buf[strlen(input)+1];
-    char *tags[tagc];
-    stropt(input, tags, NULL, buf);
-    for (int i=0; i&lt;tagc; i++)
-      printf(&quot;%s \n&quot;,tags[i]);
-  }
-}
-</PRE>
 
-<DT><DD>
+void parse_args(char *input) {
+<BR>&nbsp;&nbsp;int&nbsp;tagc&nbsp;=&nbsp;stropt(input,&nbsp;NULL,&nbsp;NULL,&nbsp;NULL);
+<BR>&nbsp;&nbsp;if(tagc&nbsp;*&nbsp;0)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;buf[strlen(input)+1];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*tags[tagc];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;stropt(input,&nbsp;tags,&nbsp;NULL,&nbsp;buf);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int&nbsp;i=0;&nbsp;i*tagc;&nbsp;i++)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s&nbsp;\n&quot;,tags[i]);
+<BR>&nbsp;&nbsp;}
+}
+
 </DL>
 <P>
 
-The following complete program parses and re-encode a string of comma separated arguments deleting those which begin by an uppercase letter.
+The following complete program parses and re-encode a string of comma
+separated arguments deleting those which begin by an uppercase letter.
 <DL COMPACT>
 <DT><DD>
-<PRE>
-#include &lt;<A HREF="file:///usr/include/stdio.h">stdio.h</A>&gt;
-#include &lt;<A HREF="file:///usr/include/ctype.h">ctype.h</A>&gt;
-#include &lt;<A HREF="file:///usr/include/stdlib.h">stdlib.h</A>&gt;
-#include &lt;<A HREF="file:///usr/include/string.h">string.h</A>&gt;
-#include &lt;<A HREF="file:///usr/include/stropt.h">stropt.h</A>&gt;
 
+#include *stdio.h*
+#include *ctype.h*
+#include *stdlib.h*
+#include *string.h*
+#include *stropt.h*
+<P>
 char *delete_uppercase_options(const char *input) {
-  int tagc = stroptx(input, &quot;&quot;, &quot;,&quot;,STROPTX_ALLOW_MULTIPLE_SEP, NULL, NULL, NULL);
-  if(tagc &gt; 0) {
-    char buf[strlen(input)+1];
-    char *tags[tagc];
-    int i;
-    stroptx(input, &quot;&quot;, &quot;,&quot;,STROPTX_ALLOW_MULTIPLE_SEP, tags, NULL, buf);
-    for (i = 0; i &lt; tagc; i++)
-      if (tags[i] &amp;&amp; isupper(tags[i][0]))
-        tags[i] = STROPTX_DELETED_TAG;
-    return stropt2str(tags, NULL, ',', '=');
-  } else
-    return NULL;
+<BR>&nbsp;&nbsp;int&nbsp;tagc&nbsp;=&nbsp;stroptx(input,&nbsp;&quot;&quot;,&nbsp;&quot;,&quot;,STROPTX_ALLOW_MULTIPLE_SEP,&nbsp;NULL,&nbsp;NULL,&nbsp;NULL);
+<BR>&nbsp;&nbsp;if(tagc&nbsp;*&nbsp;0)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;buf[strlen(input)+1];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*tags[tagc];
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;i;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;stroptx(input,&nbsp;&quot;&quot;,&nbsp;&quot;,&quot;,STROPTX_ALLOW_MULTIPLE_SEP,&nbsp;tags,&nbsp;NULL,&nbsp;buf);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(i&nbsp;=&nbsp;0;&nbsp;i&nbsp;*&nbsp;tagc;&nbsp;i++)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tags[i]&nbsp;&amp;&amp;&nbsp;isupper(tags[i][0]))
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tags[i]&nbsp;=&nbsp;STROPTX_DELETED_TAG;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;stropt2str(tags,&nbsp;NULL,&nbsp;',',&nbsp;'=');
+<BR>&nbsp;&nbsp;}&nbsp;else
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;NULL;
 }
-
+<P>
 int main(int argc, char *argv[]) {
-  if (argc &gt; 1) {
-    char *result = delete_uppercase_options(argv[1]);
-    printf(&quot;%s\n&quot;, result);
-    free(result);
-  }
-  return 0;
+<BR>&nbsp;&nbsp;if&nbsp;(argc&nbsp;*&nbsp;1)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*result&nbsp;=&nbsp;delete_uppercase_options(argv[1]);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s\n&quot;,&nbsp;result);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;free(result);
+<BR>&nbsp;&nbsp;}
+<BR>&nbsp;&nbsp;return&nbsp;0;
 }
-</PRE>
 
-<DT><DD>
 </DL>
 <A NAME="lbAG">&nbsp;</A>
 <H2>AUTHOR</H2>
 
-VirtualSquare. Project leader: Renzo Davoli.
+VirtualSquare.
+Project leader: Renzo Davoli.
 <P>
 
 <HR>
@@ -208,6 +266,6 @@ VirtualSquare. Project leader: Renzo Davoli.
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

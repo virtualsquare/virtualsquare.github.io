@@ -4,14 +4,11 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of NLINLINE</TITLE>
 </HEAD><BODY>
 <H1>NLINLINE</H1>
-Section: Library Functions Manual (3)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: Library Functions Manual (3)<BR>Updated: October 2026<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 nlinline_if_nametoindex, nlinline_linksetupdown, nlinline_ipaddr_add,
 nlinline_ipaddr_del, nlinline_iproute_add, nlinline_iproute_del,
@@ -21,9 +18,7 @@ configure network interfaces
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<P>
-
-#include *nlinline.h*
+#include &lt;<A HREF="file:///usr/include/nlinline.h">nlinline.h</A>&gt;
 <P>
 
 int nlinline_if_nametoindex(const char *ifname);
@@ -58,7 +53,8 @@ ifindex);
 <P>
 
 int nlinline_iplink_add(const char *ifname, unsigned int
-ifindex, const char *type, const char *data);
+ifindex, const char *type, struct nl_iplink_data *ifd, int
+nifd);
 <P>
 
 int nlinline_iplink_del(const char *ifname, unsigned int
@@ -87,8 +83,6 @@ prefixlen, unsigned char
 type, unsigned char scope);
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
-
-<P>
 
 NLINLINE (netlink inline) is a library of inline functions
 providing C programmers with very handy functions to configure network
@@ -124,9 +118,11 @@ gw_addr.
 <DT>nlinline_iplink_add<DD>
 This function adds a new link of type type, named
 ifname.
-The value of data depends on the type of link and can be NULL.
-A default interface name is assigned if name ==
-NULL.
+The ifd array provides the type specific interface data and
+can be NULL.
+The caller should specify the number of items in the ifd array
+in nifd, A default interface name is assigned if
+name == NULL.
 The link is created with a given index when ifindex is
 positive.
 <DT>nlinline_iplink_del<DD>
@@ -146,21 +142,21 @@ This functions gets the mac address of the interface ifindex.
 This functions sets the MTU (Maximum Transfer Unit) of the interface
 ifindex.
 <DT>nl_addrdata2prefix<DD>
-This function permit to set flags and scope in
+This function allows you to set flags and scope in
 nlinline_ipaddr_add and nlinline_ipaddr_del.
-The values of prefixlen, flags and scope
-are packed in a single int, the return value of
+The values of prefixlen, flags and
+scope are packed in a single int, the return value of
 nl_addrdata2prefix must be passed to
 nlinline_ipaddr_add or nlinline_ipaddr_del as the
 prefixlen parameter.
 <DT>nl_routedata2prefix<DD>
-This function permit to set type and scope in
+This function allows you to set type and scope in
 nlinline_iproute_add and nlinline_iproute_del.
 The values of prefixlen, type and scope
 are packed in a single int, the return value of
 nl_routedata2prefix must be passed to
-nlinline_iproute_add or nlinline_iproute_del as the
-prefixlen parameter.
+nlinline_iproute_add or nlinline_iproute_del as
+the prefixlen parameter.
 </DL>
 <P>
 
@@ -178,8 +174,6 @@ executable code.
 <A NAME="lbAE">&nbsp;</A>
 <H2>RETURN VALUE</H2>
 
-<P>
-
 nlinline_if_nametoindex returns the interface index or -1 if
 an error occurred (in which case, errno is set appropriately)
 <P>
@@ -196,41 +190,38 @@ stack supports this feature.)
 
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-#include *stdio.h*
-#include *stdlib.h*
-#include *stdint.h*
-#include *nlinline.h*
-
+#include &lt;<A HREF="file:///usr/include/stdio.h">stdio.h</A>&gt;
+#include &lt;<A HREF="file:///usr/include/stdlib.h">stdlib.h</A>&gt;
+#include &lt;<A HREF="file:///usr/include/stdint.h">stdint.h</A>&gt;
+#include &lt;<A HREF="file:///usr/include/nlinline.h">nlinline.h</A>&gt;
+<P>
 int main(int argc, char *argv[]) {
-  uint8_t ipv4addr[] = {192,168,2,2};
-  uint8_t ipv4gw[] = {192,168,2,1};
-  uint8_t ipv6addr[16] = {0x20, 0x01, 0x07, 0x60, [15] = 0x02};
-  uint8_t ipv6gw[16] = {0x20, 0x01, 0x07, 0x60, [15] = 0x01};
-
-  int ifindex = nlinline_if_nametoindex(argv[1]);
-  if (ifindex * 0)
-    printf(&quot;%d\n&quot;, ifindex);
-  else {
-    perror(&quot;nametoindex&quot;);
-    return 1;
-  }
-
-  if (nlinline_linksetupdown(ifindex, 1) * 0)
-    perror(&quot;link up&quot;);
-  if (nlinline_ipaddr_add(AF_INET, ipv4addr, 24, ifindex) * 0)
-    perror(&quot;addr ipv4&quot;);
-  if (nlinline_iproute_add(AF_INET, NULL, 0, ipv4gw, 0) * 0)
-    perror(&quot;addr ipv6&quot;);
-  if (nlinline_ipaddr_add(AF_INET6, ipv6addr, 64, ifindex) * 0)
-    perror(&quot;route ipv4&quot;);
-  if (nlinline_iproute_add(AF_INET6, NULL, 0, ipv6gw, 0) * 0)
-    perror(&quot;route ipv6&quot;);
-  return 0;
+<BR>&nbsp;&nbsp;uint8_t&nbsp;ipv4addr[]&nbsp;=&nbsp;{192,168,2,2};
+<BR>&nbsp;&nbsp;uint8_t&nbsp;ipv4gw[]&nbsp;=&nbsp;{192,168,2,1};
+<BR>&nbsp;&nbsp;uint8_t&nbsp;ipv6addr[16]&nbsp;=&nbsp;{0x20,&nbsp;0x01,&nbsp;0x07,&nbsp;0x60,&nbsp;[15]&nbsp;=&nbsp;0x02};
+<BR>&nbsp;&nbsp;uint8_t&nbsp;ipv6gw[16]&nbsp;=&nbsp;{0x20,&nbsp;0x01,&nbsp;0x07,&nbsp;0x60,&nbsp;[15]&nbsp;=&nbsp;0x01};
+<P>
+<BR>&nbsp;&nbsp;int&nbsp;ifindex&nbsp;=&nbsp;nlinline_if_nametoindex(argv[1]);
+<BR>&nbsp;&nbsp;if&nbsp;(ifindex&nbsp;*&nbsp;0)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%d\n&quot;,&nbsp;ifindex);
+<BR>&nbsp;&nbsp;else&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;nametoindex&quot;);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;1;
+<BR>&nbsp;&nbsp;}
+<P>
+<BR>&nbsp;&nbsp;if&nbsp;(nlinline_linksetupdown(ifindex,&nbsp;1)&nbsp;*&nbsp;0)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;link&nbsp;up&quot;);
+<BR>&nbsp;&nbsp;if&nbsp;(nlinline_ipaddr_add(AF_INET,&nbsp;ipv4addr,&nbsp;24,&nbsp;ifindex)&nbsp;*&nbsp;0)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;addr&nbsp;ipv4&quot;);
+<BR>&nbsp;&nbsp;if&nbsp;(nlinline_iproute_add(AF_INET,&nbsp;NULL,&nbsp;0,&nbsp;ipv4gw,&nbsp;0)&nbsp;*&nbsp;0)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;addr&nbsp;ipv6&quot;);
+<BR>&nbsp;&nbsp;if&nbsp;(nlinline_ipaddr_add(AF_INET6,&nbsp;ipv6addr,&nbsp;64,&nbsp;ifindex)&nbsp;*&nbsp;0)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;route&nbsp;ipv4&quot;);
+<BR>&nbsp;&nbsp;if&nbsp;(nlinline_iproute_add(AF_INET6,&nbsp;NULL,&nbsp;0,&nbsp;ipv6gw,&nbsp;0)&nbsp;*&nbsp;0)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;route&nbsp;ipv6&quot;);
+<BR>&nbsp;&nbsp;return&nbsp;0;
 }
-
-</PRE>
 
 </DL>
 <P>
@@ -240,8 +231,6 @@ It turns that interface up and sets the interface IPv4 and IPv6
 addresses and default routes.
 <A NAME="lbAG">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli
@@ -261,6 +250,6 @@ Project leader: Renzo Davoli
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

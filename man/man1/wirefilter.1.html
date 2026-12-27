@@ -14,7 +14,10 @@ wirefilter - Wire packet filter for Virtual Distributed Ethernet
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<B>wirefilter</B>
+<B>wirefilter </B><I>OPTIONS</I>
+
+<P>
+<B>wirefilter </B><I>OPTIONS</I> [<I>VNL_LR</I>] [<I>VNL_RL</I>]
 
 <P>
 [<B>-f</B><I> rcfile</I>]
@@ -55,6 +58,11 @@ The same cable can be created using:
 <B>wirefilter -v /tmp/s1:/tmp/s2 -l 10</B>
 
 <P>
+or (using vdeplug4 VNL syntax):
+<P>
+<B>wirefilter -l 10 <A HREF="vde:///tmp/s1">vde:///tmp/s1</A> <A HREF="vde:///tmp/s2">vde:///tmp/s2</A></B>
+
+<P>
 <A NAME="lbAE">&nbsp;</A>
 <H2>OPTIONS</H2>
 
@@ -62,7 +70,7 @@ The same cable can be created using:
 <DT><B>-f </B><I>rcfile</I>
 
 <DD>
-use a startup configuration file. It is useful for complex defitions
+use a startup configuration file. It is useful for complex definitions
 such as those for the Markov mode (see below).
 The startup configuration file has the same syntax of the management
 interface, in other word it is a script of management commands executed
@@ -135,7 +143,8 @@ nofifo. with -N packets can be reordered.
 
 <DD>
 the unix socket where the parameters (loss percentage, delay etc) can be checked and
-changed runtime. <A HREF="/#/man/man1/unixterm.1.html">unixterm</A>(1) can be used as a remote terminal for wirefilter.
+changed runtime. <A HREF="/#/man/man1/vdeterm.1.html">vdeterm</A>(1) can be used as a remote terminal for wirefilter,
+or any PF_UNIX client, such as <A HREF="/#/man/man1/socat.1.html">socat</A>(1).
 <DT><B>-v </B><I>vde_plug1:vde_plug2</I>
 
 <DD>
@@ -270,9 +279,8 @@ Technologies&quot;).
 <H2>SEE ALSO</H2>
 
 <B><A HREF="/#/man/man1/vde_switch.1.html">vde_switch</A></B>(1),
-<B><A HREF="/#/man/man1/vdeq.1.html">vdeq</A></B>(1).
+<B><A HREF="/#/man/man1/vde_plug.1.html">vde_plug</A></B>(1),
 <B><A HREF="/#/man/man1/dpipe.1.html">dpipe</A></B>(1).
-<B><A HREF="/#/man/man1/unixterm.1.html">unixterm</A></B>(1).
 <BR>
 
 <A NAME="lbAI">&nbsp;</A>
@@ -297,6 +305,6 @@ VDE is a project by Renzo Davoli &lt;<A HREF="mailto:renzo@cs.unibo.it">renzo@cs
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

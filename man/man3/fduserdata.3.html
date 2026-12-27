@@ -4,22 +4,17 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of FDUSERDATA</TITLE>
 </HEAD><BODY>
 <H1>FDUSERDATA</H1>
-Section: Library Functions Manual (3)<BR>Updated: January 2023<BR><A HREF="#index">Index</A>
+Section: Library Functions Manual (3)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 fduserdata_create, fduserdata_destroy, fduserdata_destroy_cb,
 fduserdata_new, fduserdata_get, fduserdata_put, fduserdata_del -
 associate file descriptors with user defined data
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
-
-<P>
 
 #include *fduserdata.h*
 <P>
@@ -56,8 +51,6 @@ int fduserdata_del(void *data);
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-<P>
-
 This library permits one to associate file descriptors with user defined
 data, more precisely it manages a data structure whose searching key is
 a file descriptor.
@@ -71,8 +64,8 @@ array.
 When size is zero the hash array has its default size (64).
 <P>
 
-fduserdata_destroy_cb is an alternative destructor which calls
-the function callback for each element still in the data
+fduserdata_destroy_cb is an alternative destructor which
+calls the function callback for each element still in the data
 structure.
 <P>
 
@@ -90,19 +83,17 @@ fduserdata_put unlocks the element and makes it available for
 further requests.
 <P>
 
-fduserdata_del can be used instead of fduserdata_put
-to delete the element.
+fduserdata_del can be used instead of
+fduserdata_put to delete the element.
 <A NAME="lbAE">&nbsp;</A>
 <H2>RETURN VALUE</H2>
 
+fduserdata_create returns the descriptor of the data
+structure (NULL in case of error).
 <P>
 
-fduserdata_create returns the descriptor of the data structure
-(NULL in case of error).
-<P>
-
-fduserdata_new returns the element of type type just
-created (NULL in case of error).
+fduserdata_new returns the element of type type
+just created (NULL in case of error).
 <P>
 
 fduserdata_get returns the element or NULL if no data
@@ -117,21 +108,16 @@ On error, errno is set appropriately.
 <A NAME="lbAF">&nbsp;</A>
 <H2>EXAMPLE</H2>
 
-<P>
-
 fduserdata uses a trivial hash table, the optional arg is the size of
 the hash table: default value = 64
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-  FDUSERDATA table = fduserdata_create(0);
-
-  struct mydata {
-  // fd data fields ...
-     };
-
-</PRE>
+<BR>&nbsp;&nbsp;FDUSERDATA&nbsp;table&nbsp;=&nbsp;fduserdata_create(0);
+<P>
+<BR>&nbsp;&nbsp;struct&nbsp;mydata&nbsp;{
+<BR>&nbsp;&nbsp;//&nbsp;fd&nbsp;data&nbsp;fields&nbsp;...
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};
 
 </DL>
 <P>
@@ -139,11 +125,8 @@ the hash table: default value = 64
 create a struct mydata for the file descriptor fd.
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-  struct mydata *data = fduserdata_new(table, fd, struct mydata);
-
-</PRE>
+<BR>&nbsp;&nbsp;struct&nbsp;mydata&nbsp;*data&nbsp;=&nbsp;fduserdata_new(table,&nbsp;fd,&nbsp;struct&nbsp;mydata);
 
 </DL>
 <P>
@@ -152,11 +135,8 @@ create a struct mydata for the file descriptor fd.
 set user defined data (data-*fields)
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-  fduserdata_put(data);
-
-</PRE>
+<BR>&nbsp;&nbsp;fduserdata_put(data);
 
 </DL>
 <P>
@@ -165,27 +145,21 @@ search for data there is mutual exclusion between new/put, get/put (or
 new/del, get/del) so do not insert time consuming or blocking ops.
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-  struct mydata *fddata = fduserdata_get(table, fd);
-  if (fddata) {
-
-</PRE>
+<BR>&nbsp;&nbsp;struct&nbsp;mydata&nbsp;*fddata&nbsp;=&nbsp;fduserdata_get(table,&nbsp;fd);
+<BR>&nbsp;&nbsp;if&nbsp;(fddata)&nbsp;{
 
 </DL>
 <P>
 
 ...
-read/update user defined data (data-&gt;fields) (use fduserdata_del instead
-of fduserdata_put to delete the element)
+read/update user defined data (data-&gt;fields) (use fduserdata_del
+instead of fduserdata_put to delete the element)
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-      fduserdata_put(data);
-  }
-
-</PRE>
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fduserdata_put(data);
+<BR>&nbsp;&nbsp;}
 
 </DL>
 <P>
@@ -194,17 +168,12 @@ at the end...
 when table is no longer required
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-  fduserdata_destroy(table);
-
-</PRE>
+<BR>&nbsp;&nbsp;fduserdata_destroy(table);
 
 </DL>
 <A NAME="lbAG">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli.
@@ -224,6 +193,6 @@ Project leader: Renzo Davoli.
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

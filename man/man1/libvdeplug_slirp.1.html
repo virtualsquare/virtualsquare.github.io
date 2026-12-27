@@ -4,13 +4,13 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of LIBVDEPLUG_SLIRP</TITLE>
 </HEAD><BODY>
 <H1>LIBVDEPLUG_SLIRP</H1>
-Section: User Commands  (1)<BR>Updated: October 2020<BR><A HREF="#index">Index</A>
+Section: General Commands Manual (1)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
 
-<B>libvdeplug_slirp</B> - slirp vdeplug module
+libvdeplug_slirp - slirp vdeplug module
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
@@ -18,98 +18,135 @@ libvdeplug_slirp.so
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-This is the libvdeplug module to join TCP-IP networks using the slirp emulator.
+This is the libvdeplug module to join TCP-IP networks using the slirp
+emulator.
 <P>
 
-This module of libvdeplug4 can be used in any program supporting vde like <B>vde_plug</B>, <B>vdens</B>, <B>kvm</B>, <B>qemu</B>, <B>user-mode-linux</B> and <B>virtualbox</B>.
+This module of libvdeplug4 can be used in any program supporting vde
+like vde_plug, vdens, kvm,
+qemu, user-mode-linux and virtualbox.
 <P>
 
-The vde_plug_url syntax of this module is the following: ``` <A HREF="slirp://[/OPTION][/OPTION]">slirp://[/OPTION][/OPTION]</A>
+The vde_plug_url syntax of this module is the following:
+<DL COMPACT>
+<DT><DD>
+
+<A HREF="slirp://[/OPTION][/OPTION]">slirp://[/OPTION][/OPTION]</A>
+
+</DL>
 <A NAME="lbAE">&nbsp;</A>
 <H2>OPTIONS</H2>
 
 <DL COMPACT>
-<DT><B>v4</B> <B>v6</B><DD>
-provide IPv4 or IPv6 service <I>only</I>. Both family of protocols are enabled if both <B>v4</B> and <B>v6</B> options are present of if neither of them have been specified.
-<DT><B>addr</B>=<I>IPv4Addr</I>/<I>prefix</I> or <B>host</B>=<I>IPv4addr</I>/<I>prefix</I><DD>
+<DT>v4 v6<DD>
+provide IPv4 or IPv6 service only.
+Both family of protocols are enabled
+if both v4 and v6 options are present of if
+neither of them have been specified.
+<DT>addr=IPv4Addr/prefix or host=IPv4addr/prefix<DD>
 Set the IPv4 address of slirp (default value 10.0.2.2/24).
-<DT><B>addr6</B>=<I>IPv6Addr</I>/<I>prefix</I> or <B>host6</B>=<I>IPv6addr</I>/<I>prefix</I><DD>
+<DT>addr6=IPv6Addr/prefix or host6=IPv6addr/prefix<DD>
 Set the IPv6 address of slirp (default value fd00::2/64).
-<DT><B>hostname</B>=<I>name</I><DD>
+<DT>hostname=name<DD>
 define the hostname (default value: slirp)
-<DT><B>tftp_server_name</B>=<I>name</I><DD>
+<DT>tftp_server_name=name<DD>
 define the hostname of the dhcp server
-<DT><B>tftp_path</B>=<I>path</I><DD>
-define the path of the directory whose contents are available by the tftp service
-<DT><B>bootfile</B>=<I>path</I><DD>
+<DT>tftp_path=path<DD>
+define the path of the directory whose contents are available by the
+tftp service
+<DT>bootfile=path<DD>
 define the path of the bootfile (for bootp)
-<DT><B>dhcp</B>=<I>dhcpIPv4addr</I><DD>
+<DT>dhcp=dhcpIPv4addr<DD>
 set the lowest IP address assigned by dhcp
-<DT><B>vnameserver</B>=<I>IPv4Addr</I><DD>
+<DT>vnameserver=IPv4Addr<DD>
 set the address of the IPv4 DNS proxy
-<DT><B>vnameserver6</B>=<I>IPv6Addr</I><DD>
+<DT>vnameserver6=IPv6Addr<DD>
 set the address of the IPv6 DNS proxy
-<DT><B>vdnssearch</B>=<I>list of domains</I><DD>
-set the default domains for the neame resolution e.g. <B>vdnssearch=foo.com,bar.org</B>
-<DT><B>vdomainname</B>=<I>name</I><DD>
+<DT>vdnssearch=list of domains<DD>
+set the default domains for the neame resolution
+e.g.&nbsp;vdnssearch=foo.com,bar.org
+<DT>vdomainname=name<DD>
 set the domain name
-<DT><B>mtu</B>=<I>int_value</I><DD>
+<DT>mtu=int_value<DD>
 define the MTU
-<DT><B>mru</B>==<I>int_value</I><DD>
+<DT>mru==int_value<DD>
 define the MRU
-<DT><B>disable_host_loopback</B><DD>
+<DT>disable_host_loopback<DD>
 disable loopback
-<DT><B>tcpfwd</B>=[<I>hostIP</I><B>:</B>]<I>hostport</I><B>:</B><I>guestIP</I><B>:</B><I>guestport</I><B>[,</B>[<I>hostIP</I><B>:</B>]<I>hostport</I><B>:</B><I>guestIP</I><B>:</B><I>guestport</I>]...]<DD>
+<DT>tcpfwd=[hostIP:]hostport:guestIP:guestport[,[hostIP:]hostport:guestIP:guestport]...]<DD>
 forward TCP port(s).
-<DT><B>udpfwd</B>=[<I>hostIP</I><B>:</B>]<I>hostport</I><B>:</B><I>guestIP</I><B>:</B><I>guestport</I><B>[,</B>[<I>hostIP</I><B>:</B>]<I>hostport</I><B>:</B><I>guestIP</I><B>:</B><I>guestport</I>]...]<DD>
+<DT>udpfwd=[hostIP:]hostport:guestIP:guestport[,[hostIP:]hostport:guestIP:guestport]...]<DD>
 forward UDP port(s).
-<DT><B>unixfwd</B>=[<I>slirpIP</I><B>:</B>]<I>slirpport</I><B>:</B><I>path</I><B>[,</B>[<I>slirpIP</I><B>:</B>]<I>slirpport</I><B>:</B><I>path</I>...]<DD>
-forward TCP port(s) (from the virtual network) to PF_UNIX socket(s) (commonly used to forward ports to a X server) <I>still unsupported by libslirp</I>.
-<DT><B>cmdfwd</B>=[<I>slirpIP</I><B>:</B>]<I>slirpport</I><B>:</B><I>cmd</I><B>[,</B>[<I>slirpIP</I><B>:</B>]<I>slirpport</I><B>:</B><I>path</I>...]<DD>
+<DT>unixfwd=[slirpIP:]slirpport:path[,[slirpIP:]slirpport:path...]<DD>
+forward TCP port(s) (from the virtual network) to PF_UNIX socket(s)
+(commonly used to forward
+ports to a X server) still unsupported by libslirp.
+<DT>cmdfwd=[slirpIP:]slirpport:cmd[,[slirpIP:]slirpport:path...]<DD>
 forward TCP port(s) (from the virtual network) to external command(s).
-<DT><B>verbose</B><DD>
+<DT>verbose<DD>
 print a table of slirp service configuration.
 </DL>
 <A NAME="lbAF">&nbsp;</A>
 <H2>EXAMPLES</H2>
 
-This vde_plug_url enables both IPv4 and IPv6 (using the default configuration)
+This vde_plug_url enables both IPv4 and IPv6 (using the default
+configuration)
+<DL COMPACT>
+<DT><DD>
+
+slirp://
+
+</DL>
 <P>
 
-<B>slirp://</B>
-<P>
+Like the previous example but it prints the table of the configuration
+options
+<DL COMPACT>
+<DT><DD>
 
-Like the previous example but it prints the table of the configuration options
-<P>
+<A HREF="slirp:///verbose">slirp:///verbose</A>
 
-<B><A HREF="slirp:///verbose">slirp:///verbose</A></B>
+</DL>
 <P>
 
 When a program uses the following vde_plug_url:
+<DL COMPACT>
+<DT><DD>
+
+<A HREF="slirp:///tcpfwd=8080:10.0.2.15:80">slirp:///tcpfwd=8080:10.0.2.15:80</A>
+
+</DL>
 <P>
 
-<B><A HREF="slirp:///tcpfwd=8080:10.0.2.15:80">slirp:///tcpfwd=8080:10.0.2.15:80</A></B>
+tcp connections to the host computer port 8080 (any interface) are
+forwarded to 10.0.2.15 port 80
+<DL COMPACT>
+<DT><DD>
+
+<A HREF="slirp:///tcpfwd=8080:10.0.2.15:80/cmdfwd=10.0.2.5:6000:'socat">slirp:///tcpfwd=8080:10.0.2.15:80/cmdfwd=10.0.2.5:6000:'socat</A> STDIO UNIX:&quot;/tmp/.X11-unix/X0&quot;'
+
+</DL>
 <P>
 
-tcp connections to the host computer port 8080 (any interface) are forwarded to 10.0.2.15 port 80
-<P>
-
-<B><A HREF="slirp:///tcpfwd=8080:10.0.2.15:80/cmdfwd=10.0.2.5:6000:'socat">slirp:///tcpfwd=8080:10.0.2.15:80/cmdfwd=10.0.2.5:6000:'socat</A> STDIO UNIX:&quot;/tmp/.X11-unix/X0&quot;'</B>
-<P>
-
-like the previous one plus this uses socat to forward all X-windows requests to 10.0.2.5:0 (port 6000) to the local server of the display <B>:0</B>.
+like the previous one plus this uses socat to forward all X-windows
+requests to 10.0.2.5:0 (port 6000) to the local server of the display
+:0.
 <A NAME="lbAG">&nbsp;</A>
 <H2>NOTICE</H2>
 
-Virtual Distributed Ethernet is not related in any way with <A HREF="http://www.vde.com">www.vde.com</A> (&quot;Verband der Elektrotechnik, Elektronik und Informationstechnik&quot; i.e. the German &quot;Association for Electrical, Electronic &amp; Information Technologies&quot;).
+Virtual Distributed Ethernet is not related in any way with <A HREF="http://www.vde.com">www.vde.com</A>
+("Verband der Elektrotechnik, Elektronik und
+Informationstechnik" i.e.&nbsp;the German "Association for
+Electrical, Electronic &amp; Information Technologies").
 <A NAME="lbAH">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
-<B><A HREF="/#/man/man1/vde_plug.1.html">vde_plug</A></B>(1)
+<A HREF="/#/man/man1/vde_plug.1.html">vde_plug</A>(1)
 <A NAME="lbAI">&nbsp;</A>
 <H2>AUTHOR</H2>
 
-VirtualSquare. Project leader: Renzo Davoli
+VirtualSquare.
+Project leader: Renzo Davoli
 <P>
 
 <HR>
@@ -128,6 +165,6 @@ VirtualSquare. Project leader: Renzo Davoli
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

@@ -101,6 +101,15 @@ rebuild_man https://github.com/virtualsquare/nlinline.git
 rebuild_man https://github.com/virtualsquare/libnlq.git
 rebuild_man https://github.com/virtualsquare/randmac.git
 rebuild_man https://github.com/rd235/libpam-net.git
+rebuild_man https://github.com/virtualsquare/iothconf.git
+rebuild_man https://github.com/virtualsquare/iothdns.git
+rebuild_man https://github.com/virtualsquare/iothnamed.git
+rebuild_man https://github.com/virtualsquare/namedhcp.git
+rebuild_man https://github.com/virtualsquare/otip-utils.git
+rebuild_man https://github.com/virtualsquare/iothradvd.git
+rebuild_man https://github.com/virtualsquare/vufuse2fs.git
+rebuild_man https://github.com/virtualsquare/fusefatfs.git
+rebuild_man https://github.com/virtualsquare/vunetioth.git
 
 cat > index.md << ENFOFHEAD
 VirtualSquare man pages

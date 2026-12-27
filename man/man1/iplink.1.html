@@ -1,0 +1,112 @@
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML><HEAD><TITLE>Man page of IPLINK</TITLE>
+</HEAD><BODY>
+<H1>IPLINK</H1>
+Section: General Commands Manual (1)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
+<A HREF="/#/man/index">Return to Main Contents</A><HR>
+
+<A NAME="lbAB">&nbsp;</A>
+<H2>NAME</H2>
+
+<A HREF="/#/man/man1/iplink.1.html">iplink</A>(1) - add/delete generic interfaces
+<A NAME="lbAC">&nbsp;</A>
+<H2>SYNOPSIS</H2>
+
+iplink add [ [ name ] NAME ] [
+index IDX ] [ data DATA ]
+type TYPE
+<P>
+
+iplink delete [ DEVICE | dev
+DEVICE ] [ index IDX ] [ type
+TYPE ]
+<P>
+
+iplink del [ DEVICE | dev
+DEVICE ] [ index IDX ] [ type
+TYPE ]
+<A NAME="lbAD">&nbsp;</A>
+<H2>DESCRIPTION</H2>
+
+iplink allow users to add or delete interfaces whose types
+are not supported by <A HREF="/#/man/man8/ip-link.8.html">ip-link</A>(8).
+<A NAME="lbAE">&nbsp;</A>
+<H3>iplink add</H3>
+
+iplink add adds a generic interface of type TYPE.
+<DL COMPACT>
+<DT>name NAME<DD>
+sets the name of the new interface.
+(the tag name can be omitted).
+<DT>index IDX<DD>
+specifies the desired index of the new virtual device.
+<DT>data DATA<DD>
+adds specific data to configure the interface.
+The meaning depends upon the type of the interface.
+</DL>
+<A NAME="lbAF">&nbsp;</A>
+<H3>iplink del - iplink delete</H3>
+
+iplink del or iplink delete deletes an interface.
+At least one option between dev or index must be
+selected.
+<DL COMPACT>
+<DT>dev DEVICE<DD>
+select the interface by its name.
+(the tag dev can be omitted).
+<DT>index IDX<DD>
+select the interface by its index.
+<DT>type TYPE<DD>
+specify the interface type (currently ignored).
+</DL>
+<A NAME="lbAG">&nbsp;</A>
+<H2>EXANPLE</H2>
+
+In a umvu session:
+<DL COMPACT>
+<DT><DD>
+
+$ vu_insmod vunet
+$ vumount -t vunetioth picox /dev/net/mynet
+$ vustack /dev/net/mynet iplink add vde1 type vde data <A HREF="vxvde://234.0.0.1">vxvde://234.0.0.1</A>
+$ vustack /dev/net/mynet ip link
+2090479455: loop: *UP* mtu 1500
+: link/netrom 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+2090826453: vde1: *UP* mtu 1500
+: link/netrom 80:00:47:2f:13:d8 brd ff:ff:ff:ff:ff:ff
+
+</DL>
+<A NAME="lbAH">&nbsp;</A>
+<H2>SEE ALSO</H2>
+
+<A HREF="/#/man/man1/umvu.1.html">umvu</A>(1), <A HREF="/#/man/man8/ip.8.html">ip</A>(8), <A HREF="/#/man/man8/ip-link.8.html">ip-link</A>(8)
+<A NAME="lbAI">&nbsp;</A>
+<H2>AUTHOR</H2>
+
+VirtualSquare.
+Project leader: Renzo Davoli.
+<P>
+
+<HR>
+<A NAME="index">&nbsp;</A><H2>Index</H2>
+<DL>
+<DT><A HREF="#lbAB">NAME</A><DD>
+<DT><A HREF="#lbAC">SYNOPSIS</A><DD>
+<DT><A HREF="#lbAD">DESCRIPTION</A><DD>
+<DL>
+<DT><A HREF="#lbAE">iplink add</A><DD>
+<DT><A HREF="#lbAF">iplink del - iplink delete</A><DD>
+</DL>
+<DT><A HREF="#lbAG">EXANPLE</A><DD>
+<DT><A HREF="#lbAH">SEE ALSO</A><DD>
+<DT><A HREF="#lbAI">AUTHOR</A><DD>
+</DL>
+<HR>
+This document was created by
+<A HREF="/cgi-bin/man/man2html">man2html</A>,
+using the manual pages.<BR>
+Time: 14:42:12 GMT, December 27, 2026
+</BODY>
+</HTML>

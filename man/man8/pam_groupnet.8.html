@@ -1,0 +1,135 @@
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML><HEAD><TITLE>Man page of PAM_GROUPNET</TITLE>
+</HEAD><BODY>
+<H1>PAM_GROUPNET</H1>
+Section: Maintenance Commands (8)<BR>Updated: August 17, 2016<BR><A HREF="#index">Index</A>
+<A HREF="/#/man/index">Return to Main Contents</A><HR>
+
+<A NAME="lbAB">&nbsp;</A>
+<H2>NAME</H2>
+
+pam_groupnet - join/create a specific network namespace at login
+<A NAME="lbAC">&nbsp;</A>
+<H2>SYNOPSIS</H2>
+
+<B>pam_groupnet.so</B>
+<A NAME="lbAD">&nbsp;</A>
+<H2>DESCRIPTION</H2>
+
+The pam_groupnet PAM module allow each user in <I>groupnet</I> group to join a
+specific network namespace.
+<P>
+If the specified network namespace exists, pam runs the user shell in that
+namespace. If such a namespace does does not exist, it is created during the login
+process.
+<P>
+The system administrator can specify the network
+namespace to join by creating groups starting with <I>groupnet-</I>. The text written
+after the dash will be used as the network namespace name to join or create.
+Users will join the network namespace at login.
+<P>
+If a user is part of multiple groups starting with <I>groupnet-</I>, the first one
+that matches is used. Group testing order is as returned by <I><A HREF="/#/man/man3/getgrouplist.3.html">getgrouplist</A>(3)</I>.
+<P>
+<A NAME="lbAE">&nbsp;</A>
+<H2>OPTIONS</H2>
+
+<P>
+
+<B>group=</B><B></B><I>groupname</I>
+<DL COMPACT><DT><DD>
+the module operates on users in the group <I>groupname-</I> instead of <I>groupnet-</I>.
+</DL>
+
+<P>
+
+<B>lodown</B>
+<DL COMPACT><DT><DD>
+leave the localhost <I>lo</I> interface in the state DOWN.
+</DL>
+
+<P>
+
+<B>rootshared</B>
+<DL COMPACT><DT><DD>
+Leave the root filesystem <I>/</I> as shared so mounts can propagate out to the
+parent namespace. Warning: this feature can create security vulnerabilities if not
+properly used.
+</DL>
+
+<P>
+<A NAME="lbAF">&nbsp;</A>
+<H2>RETURN VALUES</H2>
+
+<P>
+
+PAM_IGNORE
+<DL COMPACT><DT><DD>
+User does not belong to any <I>groupnet-*</I> group.
+</DL>
+
+<P>
+
+PAM_ABORT
+<DL COMPACT><DT><DD>
+Error in retrieving the user id or in the namespace creation/joining.
+</DL>
+
+<P>
+
+PAM_SUCCESS
+<DL COMPACT><DT><DD>
+Success.
+</DL>
+
+<A NAME="lbAG">&nbsp;</A>
+<H2>EXAMPLES</H2>
+
+<P>
+
+Add the following line to
+/etc/pam.d/sshd
+or /etc/pam.d/login
+<P>
+<DL COMPACT><DT><DD>
+session   required  pam_groupnet.so
+</DL>
+
+<P>
+<A NAME="lbAH">&nbsp;</A>
+<H2>SEE ALSO</H2>
+
+<P>
+
+<B><A HREF="/#/man/man5/pam.conf.5.html">pam.conf</A></B>(5),
+<B><A HREF="/#/man/man5/pam.d.5.html">pam.d</A></B>(5),
+<B><A HREF="/#/man/man7/pam.7.html">pam</A></B>(7)
+<A NAME="lbAI">&nbsp;</A>
+<H2>AUTHOR</H2>
+
+<P>
+
+pam_groupnet was written by Renzo Davoli and Eduard Caizer, University of Bologna
+<P>
+
+<HR>
+<A NAME="index">&nbsp;</A><H2>Index</H2>
+<DL>
+<DT><A HREF="#lbAB">NAME</A><DD>
+<DT><A HREF="#lbAC">SYNOPSIS</A><DD>
+<DT><A HREF="#lbAD">DESCRIPTION</A><DD>
+<DT><A HREF="#lbAE">OPTIONS</A><DD>
+<DT><A HREF="#lbAF">RETURN VALUES</A><DD>
+<DT><A HREF="#lbAG">EXAMPLES</A><DD>
+<DT><A HREF="#lbAH">SEE ALSO</A><DD>
+<DT><A HREF="#lbAI">AUTHOR</A><DD>
+</DL>
+<HR>
+This document was created by
+<A HREF="/cgi-bin/man/man2html">man2html</A>,
+using the manual pages.<BR>
+Time: 14:42:12 GMT, December 27, 2026
+</BODY>
+</HTML>

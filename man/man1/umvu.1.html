@@ -4,27 +4,20 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of UMVU</TITLE>
 </HEAD><BODY>
 <H1>UMVU</H1>
-Section: General Commands Manual (1)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: General Commands Manual (1)<BR>Updated: December 2026<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 umvu - user-mode implementation of VUOS
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<P>
-
 umvu [options ...]
 command [args]
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
-
-<P>
 
 VUOS: view based operating system.
 VUOS gives processes their own view of the system resources.
@@ -74,10 +67,12 @@ It means that the system call requests
 of the modules can refer to virtual resource.
 (for example it is possible to mount
 a file system stored on a virtual device).
-The -x or --nonesting option disables this feature.
+The -x or --nonesting option disables this
+feature.
 <DT>-S, --noseccomp<DD>
 umvu uses a seccomp filter to speed-up the virtualization.
-The -S or --noseccomp option disables this feature.
+The -S or --noseccomp option disables this
+feature.
 <DT>-f file, --rc file<DD>
 Execute commands from file instead of the system wide initialization
 file
@@ -127,8 +122,6 @@ This option is disabled by default.
 <A NAME="lbAG">&nbsp;</A>
 <H3>mount a file system image</H3>
 
-<P>
-
 The following example mounts /tmp/linux.img on /mnt.
 <P>
 
@@ -136,11 +129,8 @@ start the hypervisor, and run a bash inside the partial
 virtual machine
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ umvu bash
-
-</PRE>
 
 </DL>
 <P>
@@ -149,11 +139,8 @@ This is the prompt of the partial virtualized shell, let us change it to
 $$ to show the difference
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-$ PS1='\$\$ '`
-
-</PRE>
+$ PS1='\$\$ '
 
 </DL>
 <P>
@@ -162,11 +149,8 @@ let us load vufuse: a user-mode implementation of FUSE (source
 compatible with FUSE modules)
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ vu_insmod vufuse
-
-</PRE>
 
 </DL>
 <P>
@@ -174,23 +158,19 @@ $$ vu_insmod vufuse
 nothing is currently mounted on /mnt
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ ls /mnt
-
-</PRE>
 
 </DL>
 <P>
 
 the following command mounts the filesystem image /tmp/linux.img
+(vufuse2fs is the vufuse submodule for ext2, ext3 and ext4
+file systems, based on fuse2fs of e2fsprogs)
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-$$ vumount -t vufuseext2 -o ro /tmp/linux.img /mnt
-
-</PRE>
+$$ vumount -t vufuse2fs -o ro /tmp/linux.img /mnt
 
 </DL>
 <P>
@@ -198,15 +178,12 @@ $$ vumount -t vufuseext2 -o ro /tmp/linux.img /mnt
 now the image has been mounted:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ ls /mnt
 bin  boot  dev  etc  lib  lost+found  mnt  proc  sbin  tmp  usr
 $$ vuumount /mnt
 $$ ls /mnt
 $$ exit
-
-</PRE>
 
 </DL>
 <P>
@@ -228,8 +205,6 @@ virtualization).
 <A NAME="lbAH">&nbsp;</A>
 <H3>create a disk image, partition it, create a filesystem and mount it</H3>
 
-<P>
-
 In this example an 1GiB empty file is seen as a virtual disk, this disk
 gets partitioned (GPT), an ext4 file system is created on its first
 partition and finally this file system is mounted on /mnt
@@ -239,11 +214,8 @@ start the hypervisor, and run a bash inside the partial
 virtual machine
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ umvu bash
-
-</PRE>
 
 </DL>
 <P>
@@ -252,11 +224,8 @@ This is the prompt of the partial virtualized shell, let us change it to
 $$ to show the difference
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ PS1='\$\$ '
-
-</PRE>
 
 </DL>
 <P>
@@ -265,11 +234,8 @@ let us load vudev and vufuse: vudev to virtualize devices and vufuse as
 in the previous example
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ vu_insmod vudev vufuse
-
-</PRE>
 
 </DL>
 <P>
@@ -277,13 +243,10 @@ $$ vu_insmod vudev vufuse
 create a 1 GiB large empty file
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ truncate -s 1G /tmp/disk
 $$ ls -l /tmp/disk
 -rw-r--r-- 1 renzo renzo 1073741824 Jun  3 11:55 /tmp/disk
-
-</PRE>
 
 </DL>
 <P>
@@ -291,12 +254,9 @@ $$ ls -l /tmp/disk
 let us mount the empty file as a partitioned virtual disk:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ vumount -t vudevpartx /tmp/disk /dev/hda
 Bad MBR signature 0 0
-
-</PRE>
 
 </DL>
 <P>
@@ -305,19 +265,18 @@ clearly if not a partitioned disk, yet.
 Let us add a partitioning scheme:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$  /sbin/gdisk /dev/hda
 GPT fdisk (gdisk) version 1.0.3
-
+<P>
 Partition table scan:
 MBR: not present
 BSD: not present
 APM: not present
 GPT: not present
-
+<P>
 Creating new GPT entries.
-
+<P>
 Command (? for help):  n
 Partition number (1-128, default 1):
 First sector (34-2097118, default = 2048) or {+-}size{KMGTP}:
@@ -325,7 +284,7 @@ Last sector (2048-2097118, default = 2097118) or {+-}size{KMGTP}: +200M
 Current type is 'Linux filesystem'
 Hex code or GUID (L to show codes, Enter = 8300):
 Changed type of partition to 'Linux filesystem'
-
+<P>
 Command (? for help): n
 Partition number (2-128, default 2):
 First sector (34-2097118, default = 411648) or {+-}size{KMGTP}:
@@ -333,7 +292,7 @@ Last sector (411648-2097118, default = 2097118) or {+-}size{KMGTP}:
 Current type is 'Linux filesystem'
 Hex code or GUID (L to show codes, Enter = 8300):
 Changed type of partition to 'Linux filesystem'
-
+<P>
 Command (? for help): p
 Disk /dev/hda: 2097152 sectors, 1024.0 MiB
 Sector size (logical): 512 bytes
@@ -343,16 +302,16 @@ Main partition table begins at sector 2 and ends at sector 33
 First usable sector is 34, last usable sector is 2097118
 Partitions will be aligned on 2048-sector boundaries
 Total free space is 2014 sectors (1007.0 KiB)
-
+<P>
 Number  Start (sector)    End (sector)  Size       Code  Name
 1            2048          411647   200.0 MiB   8300  Linux filesystem
 2          411648         2097118   823.0 MiB   8300  Linux filesystem
-
+<P>
 Command (? for help): w
-
+<P>
 Final checks complete. About to write GPT data. THIS WILL OVERWRITE EXISTING
 PARTITIONS!!
-
+<P>
 Do you want to proceed? (Y/N): Y
 OK; writing new GUID partition table (GPT) to /dev/hda.
 The operation has completed successfully.
@@ -362,15 +321,12 @@ brw------- 0 renzo renzo 0, 1 Jan  1  1970 /dev/hda1
 $$ ls -l /dev/hda2
 brw------- 0 renzo renzo 0, 2 Jan  1  1970 /dev/hda2
 
-</PRE>
-
 </DL>
 <P>
 
 Now it is possible to create an ext4 partition on /dev/hda1
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ /sbin/mkfs.ext4 /dev/hda1
 mke2fs 1.45.1 (12-May-2019)
@@ -378,26 +334,23 @@ warning: Unable to get device geometry for /dev/hda1
 Creating filesystem with 204800 1k blocks and 51200 inodes
 Filesystem UUID: c96c6499-40cd-43df-addf-52e06d7e6842
 Superblock backups stored on blocks:
-        8193, 24577, 40961, 57345, 73729
-
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8193,&nbsp;24577,&nbsp;40961,&nbsp;57345,&nbsp;73729
+<P>
 Allocating group tables: done
 Writing inode tables: done
 Creating journal (4096 blocks): done
-  Writing superblocks and filesystem accounting information: done
-
-</PRE>
+<BR>&nbsp;&nbsp;Writing&nbsp;superblocks&nbsp;and&nbsp;filesystem&nbsp;accounting&nbsp;information:&nbsp;done
 
 </DL>
 <P>
 
-now the file system on /dev/hda1 can be mounted on /mnt
+now the file system on /dev/hda1 can be mounted on /mnt (the root
+directory of the new file system belongs to root: with
+fakeroot permissions are checked as if the user were root)
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-$$ vumount -t vufuseext2 -o rw+ /dev/hda1 /mnt
-
-</PRE>
+$$ vumount -t vufuse2fs -o rw,fakeroot /dev/hda1 /mnt
 
 </DL>
 <P>
@@ -405,9 +358,8 @@ $$ vumount -t vufuseext2 -o rw+ /dev/hda1 /mnt
 add a significative file on /mnt
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-$$ echo ciao * /mnt/hello
+$$ echo ciao &gt; /mnt/hello
 $$ ls -l /mnt
 total 13
 -rw-r--r-- 1 renzo renzo     5 Jun  3 12:09 hello
@@ -417,13 +369,9 @@ $$ vuumount /dev/hda
 $$ exit
 $
 
-</PRE>
-
 </DL>
 <A NAME="lbAI">&nbsp;</A>
 <H3>mount a user-level networking stack</H3>
-
-<P>
 
 It is possible to provide network partial virtualization using the
 vunet module
@@ -433,11 +381,8 @@ start the hypervisor, and run a bash inside the partial
 virtual machine
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ umvu bash
-
-</PRE>
 
 </DL>
 <P>
@@ -446,11 +391,8 @@ This is the prompt of the partial virtualized shell, let us change it to
 $$ to show the difference
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ PS1='\$\$ '
-
-</PRE>
 
 </DL>
 <P>
@@ -458,11 +400,8 @@ $ PS1='\$\$ '
 let us load vunet
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ vu_insmod vunet
-
-</PRE>
 
 </DL>
 <P>
@@ -471,11 +410,8 @@ the following command #mounts# a vde network on /dev/net/myvde.
 (see <A HREF="https://github.com/rd235/vdeplug4)">https://github.com/rd235/vdeplug4)</A>
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ vumount -t vunetvdestack vxvde:// /dev/net/myvde
-
-</PRE>
 
 </DL>
 <P>
@@ -483,15 +419,12 @@ $$ vumount -t vunetvdestack vxvde:// /dev/net/myvde
 vustack is the command to select the stack to use.
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ vustack /dev/net/myvde ip link
 1: lo: *LOOPBACK* mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/loopback&nbsp;00:00:00:00:00:00&nbsp;brd&nbsp;00:00:00:00:00:00
 2: vde0: *BROADCAST,MULTICAST* mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
-    link/ether 7e:76:c0:d7:3b:37 brd ff:ff:ff:ff:ff:ff
-
-</PRE>
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/ether&nbsp;7e:76:c0:d7:3b:37&nbsp;brd&nbsp;ff:ff:ff:ff:ff:ff
 
 </DL>
 <P>
@@ -500,15 +433,12 @@ without vustack I can still access the stack provided by the linux
 kernel
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ ip link
 1: lo: *LOOPBACK,UP,LOWER_UP* mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/loopback&nbsp;00:00:00:00:00:00&nbsp;brd&nbsp;00:00:00:00:00:00
 2: eth0: *BROADCAST,MULTICAST,UP,LOWER_UP* mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
-    link/ether 80:aa:bb:cc:dd:ee brd ff:ff:ff:ff:ff:ff
-
-</PRE>
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/ether&nbsp;80:aa:bb:cc:dd:ee&nbsp;brd&nbsp;ff:ff:ff:ff:ff:ff
 
 </DL>
 <P>
@@ -516,12 +446,9 @@ $$ ip link
 let us start a bash using /dev/net/myvde as itsdfault net
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $$ vustack /dev/net/myvde bash
 $ PS1='\$N\$ '
-
-</PRE>
 
 </DL>
 <P>
@@ -529,20 +456,19 @@ $ PS1='\$N\$ '
 let us configure the net
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $N$ ip addr add 192.168.250.250/24 dev vde0
 $N$ ip link set vde0 up
 $N$ ip route add default via 192.168.250.1
 $N$ ip addr
 1: lo: *LOOPBACK* mtu 65536 qdisc noop state DOWN group default qlen 1000
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/loopback&nbsp;00:00:00:00:00:00&nbsp;brd&nbsp;00:00:00:00:00:00
 2: vde0: *BROADCAST,MULTICAST,UP,LOWER_UP* mtu 1500 qdisc pfifo_fast state UNKNOWN group default qlen 1000
-    link/ether 7e:76:c0:d7:3b:37 brd ff:ff:ff:ff:ff:ff
-    inet 192.168.250.250/24 scope global vde0
-       valid_lft forever preferred_lft forever
-    inet6 fe80::7c76:c0ff:fed7:3b37/64 scope link
-       valid_lft forever preferred_lft forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/ether&nbsp;7e:76:c0:d7:3b:37&nbsp;brd&nbsp;ff:ff:ff:ff:ff:ff
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet&nbsp;192.168.250.250/24&nbsp;scope&nbsp;global&nbsp;vde0
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;fe80::7c76:c0ff:fed7:3b37/64&nbsp;scope&nbsp;link
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
 $N$ ip route
 default via 192.168.250.1 dev vde0
 192.168.250.0/24 dev vde0 proto kernel scope link src 192.168.250.250
@@ -553,20 +479,14 @@ PING 80.80.80.80 (80.80.80.80) 56(84) bytes of data.
 haC
 $N$
 
-</PRE>
-
 </DL>
 <A NAME="lbAJ">&nbsp;</A>
 <H2>SEE ALSO</H2>
-
-<P>
 
 <A HREF="/#/man/man1/vu_insmod.1.html">vu_insmod</A>(1), <A HREF="/#/man/man1/vu_lsmod.1.html">vu_lsmod</A>(1), <A HREF="/#/man/man1/vu_rmmod.1.html">vu_rmmod</A>(1), <A HREF="/#/man/man1/vumount.1.html">vumount</A>(1), <A HREF="/#/man/man1/vuumount.1.html">vuumount</A>(1),
 <A HREF="/#/man/man1/vudebug.1.html">vudebug</A>(1)
 <A NAME="lbAK">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli
@@ -592,6 +512,6 @@ Project leader: Renzo Davoli
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

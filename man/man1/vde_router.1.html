@@ -4,93 +4,525 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of VDE_ROUTER</TITLE>
 </HEAD><BODY>
 <H1>VDE_ROUTER</H1>
-Section: User Commands  (1)<BR>Updated: December 16, 2011<BR><A HREF="#index">Index</A>
+Section: User Commands  (1)<BR>Updated: September 2026<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
 
-vde_router - Virtual Distributed Ethernet Router.
+vde_router - IPv4 router for Virtual Distributed Ethernet
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
 <B>vde_router</B>
 
-<B>-c</B><I> configfile</I>
-[<B>-d</B><I>]
-[</I><B>-M</B><I> mgmt_socket</I>]
+[<B>-c</B><I> configfile</I>]
+[<B>-M</B><I> mgmt_socket</I>]
 [<B>-m</B><I> mgmt_mode</I>]
 [<B>-p</B><I> pidfile</I>]
+[<B>-d</B>]
 <BR>
 
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-A
-<B>vde_router</B> 
+<B>vde_router</B>
+
+routes IPv4 between Virtual Distributed Ethernet networks.
 <P>
+
+Its interfaces are not kernel network devices. Each one is a connection to a
+VDE switch, created at run time with the
+<B>connect</B>
+
+command, and the router keeps its own ARP tables, routing table and packet
+queues for it. Nothing is asked of the kernel: no tap device, no network
+namespace and no privileges. A
+<B>vde_router</B>
+
+runs as an ordinary user and is visible to the rest of the system only as the
+process it is.
 <P>
+
+Interfaces are named
+<I>eth0</I>,
+
+<I>eth1</I>,
+
+... in the order they are connected, and each one carries three threads: one
+that receives, one that schedules the outgoing queues and one that transmits.
 <P>
+
+The router implements static routing, ARP, ICMP, a DHCP server, a DHCP client,
+stateless IP filtering, per-interface priority queueing with several scheduling
+disciplines, and OLSR.
+<P>
+
+It answers an ARP request when the address asked for is one of its own, or when
+that address is routed through a different interface than the one the request
+arrived on - that is, it does proxy ARP for the networks it routes, which is
+what lets hosts on either side reach each other through it.
 <A NAME="lbAE">&nbsp;</A>
+<H3>What it does not do</H3>
+
+There is no address translation of any kind, no DNS, no IPv6 and no reassembly
+of fragments. A
+<B>vde_router</B>
+
+on its own therefore cannot reach a network outside the VDE world. To give it
+one, connect an interface to something that provides the translation - for
+instance
+<B><A HREF="/#/man/man1/vde_plug.1.html">vde_plug</A></B>(1)
+
+with the slirp module, or a VDE switch attached to a tap device - and point
+the default route at it.
+<P>
+
+When built against libvdeplug4, which is the default on Linux, the argument to
+<B>connect</B>
+
+is a vdeplug URL rather than only a socket path, so that upstream leg can live
+in the router process itself:
+<P>
+
+<DL COMPACT><DT><DD>
+connect <A HREF="slirp:///addr=10.0.2.1/dhcp=10.0.2.20">slirp:///addr=10.0.2.1/dhcp=10.0.2.20</A>
+</DL>
+
+<A NAME="lbAF">&nbsp;</A>
 <H2>OPTIONS</H2>
 
 <DL COMPACT>
-<DT><B>-d</B>
+<DT><B>-c </B><I>configfile</I>
 
 <DD>
-Daemonize the process and put in background.
-<P>
-<DT><B>-r </B><I>configfile</I>
+Read management commands from <I>configfile</I> at startup. See
+<B>CONFIGURATION FILE</B>
 
-<DD>
-Parse configuration parameters from <B>configfile</B> at startup
-<P>
-<P>
+below.
 <DT><B>-M </B><I>mgmt_socket</I>
 
 <DD>
-the unix socket where the parameters (interfaces addresses, routes, etc.) can be checked and
-changed runtime. <B><A HREF="/#/man/man1/unixterm.1.html">unixterm</A></B>(1) can be used as a remote terminal for wirefilter.
-<P>
+Create a unix socket at <I>mgmt_socket</I> on which the running configuration -
+interfaces, addresses, routes, filters, queues - can be inspected and changed.
+<B><A HREF="/#/man/man1/vdeterm.1.html">vdeterm</A></B>(1)
+
+makes a usable terminal for it; so does
+<B><A HREF="/#/man/man1/socat.1.html">socat</A></B>(1)
+
+or any other PF_UNIX client.
 <DT><B>-m </B><I>mgmt_mode</I>
 
 <DD>
-Specify the permission for the access to <B>mgmt_socket</B>
-<P>
+Access permissions for <I>mgmt_socket</I>, in octal, as for
+<B><A HREF="/#/man/man1/chmod.1.html">chmod</A></B>(1).
+
 <DT><B>-p </B><I>pidfile</I>
 
 <DD>
-Save the process id to <B>pidfile</B>
-<P>
-<P>
+Write the process id to <I>pidfile</I>.
+<DT><B>-d</B>
+
+<DD>
+Detach and run in the background.
+<DT><B>-h</B>
+
+<DD>
+Print a usage summary and exit.
 </DL>
-<A NAME="lbAF">&nbsp;</A>
+<P>
+
+Without
+<B>-d</B>
+
+the router also reads management commands from its standard input and writes a
+prompt to standard output, which makes it usable interactively. Closing its
+standard input then terminates it.
+<A NAME="lbAG">&nbsp;</A>
+<H2>CONFIGURATION FILE</H2>
+
+The file named by
+<B>-c</B>
+
+is a list of management commands, one per line, in the syntax described under
+<B>COMMANDS</B>.
+
+Empty lines and lines whose first non-blank character is
+<B>#</B>
+
+are ignored.
+<P>
+
+The commands run in order, before the management socket is created and before
+the process detaches. A command that fails reports on standard error and
+startup continues, so the order matters: an interface has to be connected
+before it can be configured, and addressed before a route can point at it.
+<P>
+
+<DL COMPACT><DT><DD>
+<PRE>
+# two segments, a default route towards the first one
+connect /tmp/vde0
+connect /tmp/vde1
+ifconfig eth0 add 10.0.0.254 255.255.255.0
+ifconfig eth1 add 10.0.1.254 255.255.255.0
+route add default 10.0.0.1
+dhcpd start eth1 10.0.1.20 10.0.1.40
+</PRE>
+
+</DL>
+
+<A NAME="lbAH">&nbsp;</A>
+<H2>MANAGEMENT INTERFACE</H2>
+
+The management socket is a unix stream socket. A client writes one command and
+reads the answer.
+<P>
+
+A command that produces output has it framed between a line
+<P>
+
+<DL COMPACT><DT><DD>
+0000 DATA END WITH '.'
+</DL>
+
+<P>
+
+and a line holding a single dot. Every command then ends with a result line,
+either
+<P>
+
+<DL COMPACT><DT><DD>
+1000 Success
+</DL>
+
+<P>
+
+or 1 followed by the three-digit
+<B><A HREF="/#/man/man3/errno.3.html">errno</A></B>(3)
+
+value and its description. The prompt is written after each answer.
+<P>
+
+Each command is read in a single operation and is limited to 127 characters.
+A client that writes two commands in one go will have the second one discarded,
+so they must be sent one at a time.
+<A NAME="lbAI">&nbsp;</A>
+<H2>COMMANDS</H2>
+
+<DL COMPACT>
+<DT><B>help </B>[<I>command</I>]
+
+<DD>
+List the commands, or describe one of them.
+<DT><B>connect </B><I>vde_url</I> [<I>macaddress</I>]
+
+<DD>
+Create an interface and attach it to <I>vde_url</I>, which is a VDE socket path
+or, with libvdeplug4, any vdeplug URL. The new interface is named after the
+number of interfaces already present and that name is reported. A MAC address
+is generated unless one is given.
+<DL COMPACT><DT><DD>
+<P>
+
+<PRE>
+connect /var/run/vde.ctl
+connect /var/run/my_sock.ctl 00:11:22:33:44:55
+</PRE>
+
+</DL>
+
+<DT><B>ifconfig </B>[<I>devname</I> [<I>action address netmask</I>]]
+
+<DD>
+<B>ifconfig </B><I>devname</I> add dhcp
+
+<BR>
+
+Show or change the addresses of an interface. With no argument, show them all.
+<I>action</I> is
+<B>add</B>
+
+or
+<B>del</B>;
+
+<B>del</B>
+
+matches on <I>address</I> alone. An interface may hold several addresses, and
+adding one also installs the route for the network it belongs to.
+<B>add dhcp</B>
+
+asks for an address over DHCP instead.
+<DL COMPACT><DT><DD>
+<P>
+
+<PRE>
+ifconfig
+ifconfig eth1 add 10.0.0.1 255.0.0.0
+ifconfig eth1 add dhcp
+ifconfig eth1 del 10.0.0.1
+</PRE>
+
+</DL>
+
+<DT><B>route </B>[<I>action address netmask</I> [gw <I>gateway</I>] [via <I>interface</I>] [metric <I>metric</I>]]
+
+<DD>
+<B>route </B><I>action</I> default [<I>address</I>]
+
+<BR>
+
+Show or change the routing table. With no argument, show it. <I>action</I> is
+<B>add</B>
+
+or
+<B>del</B>.
+
+The keyword
+<B>default</B>
+
+stands in for the default route.
+<DL COMPACT><DT><DD>
+<P>
+
+<PRE>
+route add default 10.0.0.254
+route add 192.168.0.0 255.255.0.0 gw 10.0.0.253 metric 2
+route add 192.168.1.0 255.255.255.0 via eth2
+route del default
+</PRE>
+
+</DL>
+
+<DT><B>arp</B>
+
+<DD>
+Show the addresses the router has resolved, per interface.
+<DT><B>stats</B>
+
+<DD>
+Show per-interface frame counters.
+<DT><B>dhcpd start </B><I>devname pool_start pool_end</I>
+
+<DD>
+<B>dhcpd stop </B><I>devname</I>
+
+<BR>
+
+Serve DHCP on <I>devname</I> from the given range. The offer carries the
+router's address on that interface as the gateway, the netmask and broadcast
+address derived from it, and a twelve hour lease.
+<DL COMPACT><DT><DD>
+<P>
+
+<PRE>
+dhcpd start eth0 10.0.0.101 10.0.0.120
+</PRE>
+
+</DL>
+
+<DT><B>ipfilter </B>[<I>action</I> [src <I>interface</I>] [from <I>address netmask</I>] [to <I>address netmask</I>] [proto <I>proto</I>] [tos <I>tos</I>] [sport <I>sport</I>] [dport <I>dport</I>] <I>filter_action</I> [<I>priority</I>]]
+
+<DD>
+Show or change the filtering table. With no argument, show it. <I>action</I> is
+<B>add</B>
+
+or
+<B>del</B>;
+
+for
+<B>del</B>
+
+every selector must match the rule that was inserted.
+<DL COMPACT><DT><DD>
+<P>
+
+<I>filter_action</I> is one of
+<B>accept</B>,
+
+<B>drop</B>,
+
+<B>reject</B>
+
+or
+<B>prio</B>.
+
+<B>reject</B>
+
+answers the sender with an ICMP filtered message where
+<B>drop</B>
+
+stays silent.
+<B>prio</B>
+
+does not decide the fate of the packet: it sets the queue the packet is placed
+in, and takes <I>priority</I> as a mandatory argument, which is how IP-based QoS
+is expressed.
+<P>
+
+Rules are evaluated in the reverse of the order they were added, so write the
+general rule first and the exception after it:
+<P>
+
+<PRE>
+ipfilter add src eth0 drop
+ipfilter add src eth0 from 10.0.0.3 255.255.255.255 accept
+</PRE>
+
+</DL>
+
+<DT><B>queue </B>[<I>devname</I>:<I>queuename policy</I> [<I>options</I>]]
+
+<DD>
+Show or change the queueing discipline. With no argument, show every queue.
+Each interface has one queue named
+<B>output</B>
+
+and thirty-two priority queues named
+<B>prio0</B>
+
+through
+<B>prio31</B>.
+
+<DL COMPACT><DT><DD>
+<P>
+
+The disciplines are
+<B>unlimited</B>,
+
+the default, which never refuses a frame;
+<B>fifo</B>,
+
+which takes
+<B>limit</B><I> bytes</I>
+
+and tail-drops beyond it;
+<B>red</B>,
+
+random early detection, which takes
+<B>min</B><I> bytes</I>
+
+<B>max</B><I> bytes</I>
+
+<B>probability</B><I> P</I>
+
+<B>limit</B><I> bytes</I>
+
+and drops with a probability rising linearly from zero at <I>min</I> to <I>P</I>
+at <I>max</I>; and
+<B>token</B>,
+
+a token bucket, which takes
+<B>limit</B><I> bytes</I>
+
+<B>bitrate</B><I> rate</I>
+
+and releases frames at that rate.
+<P>
+
+<PRE>
+queue eth0:output fifo limit 40000
+queue eth0:prio3 red min 80000 max 160000 probability 0.1 limit 300000
+queue eth0:prio15 unlimited
+</PRE>
+
+</DL>
+
+<DT><B>olsr start </B><I>devname</I> [<I>devname</I> ...]
+
+<DD>
+<B>olsr stop</B>
+
+<BR>
+
+Announce routes over OLSR on the given interfaces.
+<DT><B>logout</B>
+
+<DD>
+Close this management session, leaving the router running.
+<DT><B>shutdown</B>
+
+<DD>
+Stop the router.
+</DL>
+<A NAME="lbAJ">&nbsp;</A>
+<H2>EXAMPLES</H2>
+
+Route between two VDE switches, with the second one reaching the outside
+through a slirp uplink in the router itself. Neither switch, nor the router,
+needs any privilege.
+<P>
+
+<DL COMPACT><DT><DD>
+<PRE>
+vde_switch -s /tmp/vde0 -d
+cat &gt; router.conf &lt;&lt;EOF
+connect /tmp/vde0
+connect <A HREF="slirp:///addr=10.0.2.1/dhcp=10.0.2.20">slirp:///addr=10.0.2.1/dhcp=10.0.2.20</A>
+ifconfig eth0 add 10.0.0.254 255.255.255.0
+ifconfig eth1 add 10.0.2.15 255.255.255.0
+route add default 10.0.2.1
+dhcpd start eth0 10.0.0.20 10.0.0.40
+EOF
+vde_router -c router.conf -M /tmp/router.mgmt -d
+</PRE>
+
+</DL>
+
+<P>
+
+Inspect it while it runs:
+<P>
+
+<DL COMPACT><DT><DD>
+<PRE>
+vdeterm /tmp/router.mgmt
+echo ifconfig | socat - UNIX-CONNECT:/tmp/router.mgmt
+</PRE>
+
+</DL>
+
+<A NAME="lbAK">&nbsp;</A>
+<H2>LIMITATIONS</H2>
+
+The ARP tables have no expiry: an entry learned once is kept, and a host that
+changes its MAC address while keeping its IP will not be reached until the
+router is restarted.
+<P>
+
+A packet whose next hop is not yet in the ARP table is dropped rather than held
+while the query is answered, so the first packet towards a destination that has
+gone quiet is normally lost.
+<P>
+
+The DHCP server advertises a fixed public resolver and does not send the
+NetBIOS name server option, so a network that needs either of those wants a
+separate DHCP server rather than this one.
+<A NAME="lbAL">&nbsp;</A>
 <H2>NOTICE</H2>
 
 Virtual Distributed Ethernet is not related in any way with
 <A HREF="http://www.vde.com">www.vde.com</A> (&quot;Verband der Elektrotechnik, Elektronik und Informationstechnik&quot;
 i.e. the German &quot;Association for Electrical, Electronic &amp; Information
 Technologies&quot;).
-<P>
-<A NAME="lbAG">&nbsp;</A>
+<A NAME="lbAM">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
 <B><A HREF="/#/man/man1/vde_switch.1.html">vde_switch</A></B>(1),
-<B><A HREF="/#/man/man1/vdeq.1.html">vdeq</A></B>(1),
-<B><A HREF="/#/man/man1/unixterm.1.html">unixterm</A></B>(1),
-<B><A HREF="/#/man/man1/vde_cryptcab.1.html">vde_cryptcab</A></B>(1),
-<B><A HREF="/#/man/man1/wirefilter.1.html">wirefilter</A></B>(1).
+<B><A HREF="/#/man/man1/vde_plug.1.html">vde_plug</A></B>(1),
+<B><A HREF="/#/man/man1/vdeterm.1.html">vdeterm</A></B>(1),
+<B><A HREF="/#/man/man1/wirefilter.1.html">wirefilter</A></B>(1),
+<B><A HREF="/#/man/man3/libvdeplug.3.html">libvdeplug</A></B>(3).
 <BR>
 
-<A NAME="lbAH">&nbsp;</A>
+<A NAME="lbAN">&nbsp;</A>
 <H2>AUTHORS</H2>
 
 VDE_ROUTER is a tool by Daniele Lacamera &lt;<A HREF="mailto:root@danielinux.net">root@danielinux.net</A>&gt;
 <P>
 VDE is a project by Renzo Davoli &lt;<A HREF="mailto:renzo@cs.unibo.it">renzo@cs.unibo.it</A>&gt;
 <P>
-Red-Black Tree used to implement ARP tables is a free port to userspace from the Linux kernel, by Andrea Arcangeli and David Woodhouse. 
-<P>
+Red-Black Tree used to implement ARP tables is a free port to userspace from the Linux kernel, by Andrea Arcangeli and David Woodhouse.
 <P>
 
 <HR>
@@ -99,15 +531,23 @@ Red-Black Tree used to implement ARP tables is a free port to userspace from the
 <DT><A HREF="#lbAB">NAME</A><DD>
 <DT><A HREF="#lbAC">SYNOPSIS</A><DD>
 <DT><A HREF="#lbAD">DESCRIPTION</A><DD>
-<DT><A HREF="#lbAE">OPTIONS</A><DD>
-<DT><A HREF="#lbAF">NOTICE</A><DD>
-<DT><A HREF="#lbAG">SEE ALSO</A><DD>
-<DT><A HREF="#lbAH">AUTHORS</A><DD>
+<DL>
+<DT><A HREF="#lbAE">What it does not do</A><DD>
+</DL>
+<DT><A HREF="#lbAF">OPTIONS</A><DD>
+<DT><A HREF="#lbAG">CONFIGURATION FILE</A><DD>
+<DT><A HREF="#lbAH">MANAGEMENT INTERFACE</A><DD>
+<DT><A HREF="#lbAI">COMMANDS</A><DD>
+<DT><A HREF="#lbAJ">EXAMPLES</A><DD>
+<DT><A HREF="#lbAK">LIMITATIONS</A><DD>
+<DT><A HREF="#lbAL">NOTICE</A><DD>
+<DT><A HREF="#lbAM">SEE ALSO</A><DD>
+<DT><A HREF="#lbAN">AUTHORS</A><DD>
 </DL>
 <HR>
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

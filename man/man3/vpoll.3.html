@@ -4,27 +4,22 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of VPOLL</TITLE>
 </HEAD><BODY>
 <H1>VPOLL</H1>
-Section: Library Functions Manual (3)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: Library Functions Manual (3)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 vpoll_create, vpoll_ctl, vpoll_close - generate synthetic events for
 poll/select/ppoll/pselect/epoll
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<P>
-
 #include *vpoll.h*
 <P>
 
-int vpoll_create(uint32_t init_events, int
-flags);
+int vpoll_create(uint32_t
+init_events, int flags);
 <P>
 
 int vpoll_ctl(int fd, int
@@ -35,8 +30,6 @@ int vpoll_close(int fd);
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-<P>
-
 This library permits one to create a vpoll file descriptor
 "vpollfd" that can be used in poll/select/ppoll/pselect/<A HREF="/#/man/man2/epoll.2.html">epoll</A>(2)
 system calls.
@@ -46,9 +39,11 @@ in <A HREF="/#/man/man2/epoll_ctl.2.html">epoll_ctl</A>(2).
 <P>
 
 The library uses the vpoll extension for eventfd if the kernel provides
-it otherwise it (partially) emulates the feature using <A HREF="/#/man/man2/socketpair.2.html">socketpair</A>(2).
-The emulation supports only EPOLLIN, EPOLLOUT flags
-and a non standard version of EPOLLHUP/EPOLLRDHUP.
+it or the vpoll device implemented by the vpoll kernel module.
+When neither of the kernel supports are available the libvpoll library
+(partially) emulates the vpoll feature using <A HREF="/#/man/man2/socketpair.2.html">socketpair</A>(2).
+This emulation supports only EPOLLIN, EPOLLOUT
+flags and a non standard version of EPOLLHUP/EPOLLRDHUP.
 <DL COMPACT>
 <DT>vpoll_create<DD>
 This function creates a "vpollfd".
@@ -82,8 +77,6 @@ This function closes the vpoll file descritor.
 <A NAME="lbAE">&nbsp;</A>
 <H2>RETURN VALUE</H2>
 
-<P>
-
 vpoll_create returns the new file descriptor, or -1 if an
 error occurred (in which case, errno is set appropriately)
 <P>
@@ -96,7 +89,6 @@ On error, -1 is returned, and errno is set appropriately.
 
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 #define _GNU_SOURCE
 #include *stdio.h*
@@ -106,61 +98,58 @@ On error, -1 is returned, and errno is set appropriately.
 #include *errno.h*
 #include *sys/epoll.h*
 #include *vpoll.h*
-
+<P>
 int main(int argc, char *argv[]) {
-  int vpollfd = vpoll_create(0, FD_CLOEXEC);
-  int epfd = epoll_create1(EPOLL_CLOEXEC);
-  struct epoll_event reqevents={EPOLLIN | EPOLLRDHUP | EPOLLERR |
-      EPOLLOUT | EPOLLHUP | EPOLLPRI};
-  epoll_ctl(epfd,  EPOLL_CTL_ADD, vpollfd, &amp;reqevents);
-  switch (fork()) {
-      case 0:
-          <A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
-          vpoll_ctl(vpollfd, VPOLL_CTL_ADDEVENTS,  EPOLLIN);
-          <A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
-          vpoll_ctl(vpollfd, VPOLL_CTL_ADDEVENTS,  EPOLLIN);
-          <A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
-          vpoll_ctl(vpollfd, VPOLL_CTL_ADDEVENTS,  EPOLLOUT);
-          <A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
-          vpoll_ctl(vpollfd, VPOLL_CTL_ADDEVENTS,  EPOLLHUP);
-          <A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
-          exit(0);
-      default:
-          while (1) {
-              struct epoll_event ev;
-              int n = epoll_wait(epfd, &amp;ev, 1, 1000);
-              if (n * 0) {
-                  perror(&quot;epoll_wait&quot;);
-                  break;
-              }
-              if (n * 0) {
-                  printf(&quot;GOT event %x\n&quot;, ev.events);
-                  vpoll_ctl(vpollfd, VPOLL_CTL_DELEVENTS, ev.events);
-                  if (ev.events &amp; EPOLLHUP)
-                          break;
-              } else {
-                  printf(&quot;timeout\n&quot;);
-              }
-          }
-          break;
-      case -1:
-          printf(&quot;fork error\n&quot;);
-  }
-  vpoll_close(vpollfd);
-  close(epfd);
-  return 0;
+<BR>&nbsp;&nbsp;int&nbsp;vpollfd&nbsp;=&nbsp;vpoll_create(0,&nbsp;FD_CLOEXEC);
+<BR>&nbsp;&nbsp;int&nbsp;epfd&nbsp;=&nbsp;epoll_create1(EPOLL_CLOEXEC);
+<BR>&nbsp;&nbsp;struct&nbsp;epoll_event&nbsp;reqevents={EPOLLIN&nbsp;|&nbsp;EPOLLRDHUP&nbsp;|&nbsp;EPOLLERR&nbsp;|
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EPOLLOUT&nbsp;|&nbsp;EPOLLHUP&nbsp;|&nbsp;EPOLLPRI};
+<BR>&nbsp;&nbsp;epoll_ctl(epfd,&nbsp;&nbsp;EPOLL_CTL_ADD,&nbsp;vpollfd,&nbsp;&amp;reqevents);
+<BR>&nbsp;&nbsp;switch&nbsp;(fork())&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;0:
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vpoll_ctl(vpollfd,&nbsp;VPOLL_CTL_ADDEVENTS,&nbsp;&nbsp;EPOLLIN);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vpoll_ctl(vpollfd,&nbsp;VPOLL_CTL_ADDEVENTS,&nbsp;&nbsp;EPOLLIN);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vpoll_ctl(vpollfd,&nbsp;VPOLL_CTL_ADDEVENTS,&nbsp;&nbsp;EPOLLOUT);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vpoll_ctl(vpollfd,&nbsp;VPOLL_CTL_ADDEVENTS,&nbsp;&nbsp;EPOLLHUP);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A HREF="/#/man/man3/sleep.3.html">sleep</A>(3);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default:
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;(1)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;epoll_event&nbsp;ev;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;n&nbsp;=&nbsp;epoll_wait(epfd,&nbsp;&amp;ev,&nbsp;1,&nbsp;1000);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(n&nbsp;*&nbsp;0)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;epoll_wait&quot;);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(n&nbsp;*&nbsp;0)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;GOT&nbsp;event&nbsp;%x\n&quot;,&nbsp;ev.events);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vpoll_ctl(vpollfd,&nbsp;VPOLL_CTL_DELEVENTS,&nbsp;ev.events);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ev.events&nbsp;&amp;&nbsp;EPOLLHUP)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;timeout\n&quot;);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;-1:
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;fork&nbsp;error\n&quot;);
+<BR>&nbsp;&nbsp;}
+<BR>&nbsp;&nbsp;vpoll_close(vpollfd);
+<BR>&nbsp;&nbsp;close(epfd);
+<BR>&nbsp;&nbsp;return&nbsp;0;
 }
-
-</PRE>
 
 </DL>
 <P>
 
-On a machine running a Linux Kernel providing eventfd/vpoll the output
-of this program is:
+On a machine running a Linux Kernel providing eventfd/vpoll or the vpoll
+device the output of this program is:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 timeout
 timeout
@@ -175,8 +164,6 @@ timeout
 timeout
 GOT event 10
 
-</PRE>
-
 </DL>
 <P>
 
@@ -184,7 +171,6 @@ Instead when the demo program runs using the emulation layer the output
 is:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 timeout
 timeout
@@ -199,8 +185,6 @@ timeout
 timeout
 GOT event 2011
 
-</PRE>
-
 </DL>
 <P>
 
@@ -209,8 +193,6 @@ Hangup is emulated by closing the other end of the socketpair: this
 generates EPOLLHUP as well as EPOLLIN and EPOLLRDHUP.
 <A NAME="lbAG">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli.
@@ -230,6 +212,6 @@ Project leader: Renzo Davoli.
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:08 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

@@ -4,20 +4,15 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of VUDEBUG</TITLE>
 </HEAD><BODY>
 <H1>VUDEBUG</H1>
-Section: General Commands Manual (1)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: General Commands Manual (1)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
 
-<P>
-
 vudebug - debug utility for umvu
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
-
-<P>
 
 vudebug -help
 <P>
@@ -50,8 +45,6 @@ nwrgbcmyNWRGBCMY+-_*#
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-<P>
-
 vudebug enables or disables debug log messages.
 Log messages are classified into categories.
 Each category is identified by a tag (one alphanumeric
@@ -60,8 +53,8 @@ By convention lowercase letters are for logging messages of the
 hypervisor, while capital letters are for modules.
 <P>
 
-When vudebug command line ends with -- followed by a
-command and its command line arguments, logging is enabled for the
+When vudebug command line ends with -- followed
+by a command and its command line arguments, logging is enabled for the
 execution of that command (and for all the subprocesses it eventually
 creates).
 Otherwise vudebug changes the categories to log globally, for
@@ -73,8 +66,8 @@ all the processes.
 <DT>--help<DD>
 Print a short help message and exit.
 <DT>debarg<DD>
-each debug argument begins by +, - or ?
-followed by zero, one or more
+each debug argument begins by +, - or
+? followed by zero, one or more
 debug tags.
 (+ enables log messages, - disables log messages,
 ? check if the
@@ -101,12 +94,9 @@ reverse video).
 <A NAME="lbAF">&nbsp;</A>
 <H2>EXAMPLES</H2>
 
-<P>
-
 Get a list of available logging categories:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vudebug ?
 D -   VUDEV
@@ -121,8 +111,6 @@ p -   PATH
 s -   SYSCALL
 v -   VNODE
 
-</PRE>
-
 </DL>
 <P>
 
@@ -133,11 +121,8 @@ modules currently loaded.
 Enable path resolution logging:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vudebug +p
-
-</PRE>
 
 </DL>
 <P>
@@ -145,13 +130,10 @@ $ vudebug +p
 List some categories to see which ones are active:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vudebug ?ps
 p +   PATH
 s -   SYSCALL
-
-</PRE>
 
 </DL>
 <P>
@@ -162,11 +144,8 @@ PATH is active, SYSCALL is not active.
 Disable all the categories:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vudebug -
-
-</PRE>
 
 </DL>
 <P>
@@ -175,23 +154,16 @@ Launch a bash and log syscall requests in red, path resolution in
 bold-blue, module choice in reverse green:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vudebug +s:r +p:b+ +c:g# -- bash
-
-</PRE>
 
 </DL>
 <A NAME="lbAG">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
-<P>
-
 <A HREF="/#/man/man1/umvu.1.html">umvu</A>(1)
 <A NAME="lbAH">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli
@@ -212,6 +184,6 @@ Project leader: Renzo Davoli
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

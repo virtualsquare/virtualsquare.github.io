@@ -4,29 +4,23 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of VUSU</TITLE>
 </HEAD><BODY>
 <H1>VUSU</H1>
-Section: General Commands Manual (1)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: General Commands Manual (1)<BR>Updated: November 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 vusu - set the default networking stack
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<P>
-
-vusu [options] [-] [user [*argment...]]
+vusu [options] [-] [user
+[*argment...]]
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-<P>
-
-vusu allows to run commands with a substitute user and group
-ID (in VUOS).
+vusu allows one to run commands with a substitute user and
+group ID (in VUOS).
 It requires a module loaded in VUOS able to redefine uid/gid,
 e.g.&nbsp;unrealuidgid.
 <P>
@@ -39,8 +33,8 @@ For compatibility with <A HREF="/#/man/man1/su.1.html">su</A>(1), vusu defaults 
 change the current directory and to only set the environment variables
 HOME and SHELL (plus USER and
 LOGNAME if the target user is not root).
-It is recommended to always use the --login option (instead of
-its shortcut -) to avoid side effects caused by mixing environments.
+It is recommended to always use the --login option (instead
+of its shortcut -) to avoid side effects caused by mixing environments.
 <A NAME="lbAE">&nbsp;</A>
 <H2>OPTIONS</H2>
 
@@ -65,8 +59,9 @@ login:
 
 <DL COMPACT>
 <DT><DD>
-- initializes the environment variables HOME, SHELL,
-USER, LOGNAME, and PATH
+- initializes the environment variables HOME,
+SHELL, USER, LOGNAME, and
+PATH
 
 </DL>
 <P>
@@ -125,13 +120,9 @@ Display a short help message and exit.
 <A NAME="lbAF">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
-<P>
-
 <A HREF="/#/man/man1/umvu.1.html">umvu</A>(1), <A HREF="/#/man/man1/su.1.html">su</A>(1)
 <A NAME="lbAG">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli.
@@ -153,6 +144,6 @@ page)
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

@@ -4,21 +4,16 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of VOLSTREAM_OPEN</TITLE>
 </HEAD><BODY>
 <H1>VOLSTREAM_OPEN</H1>
-Section: Library Functions Manual (3)<BR>Updated: November 2023<BR><A HREF="#index">Index</A>
+Section: Library Functions Manual (3)<BR>Updated: July 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 volstream_open - create a FILE* stream as a volatile
 stream buffer
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
-
-<P>
 
 #include &lt;<A HREF="file:///usr/include/volatilestream.h">volatilestream.h</A>&gt;
 <P>
@@ -26,17 +21,13 @@ stream buffer
 FILE *volstream_open(void);
 <P>
 
-struct volstream;
+int volstream_trunc(FILE *f, size_t
+length);
 <P>
 
-int volstream_trunc(FILE *f, size_tlength);
-<P>
-
-int volstream_getbuf(FILE *f, void **buf, size_t *buflel);
+int volstream_getbuf(FILE *f, void **buf, size_t *buflen);
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
-
-<P>
 
 A volatile stream is a stdio FILE* stream as a temporary dynamically
 allocated (and deallocated) memory buffer.
@@ -63,42 +54,35 @@ output on the stream or the stream is closed.
 <A NAME="lbAE">&nbsp;</A>
 <H2>RETURN VALUE</H2>
 
-<P>
-
 Upon successful completion volstream_open returns a FILE
 pointer.
 Otherwise, NULL is returned and errno is set to indicate the error.
 <P>
 
-volstream_trunc and volstream_getbuf return 0 or -1
-if an error occurred.
+volstream_trunc and volstream_getbuf return 0 or
+-1 if an error occurred.
 In the event of an error, errno is set to indicate the error.
 <A NAME="lbAF">&nbsp;</A>
 <H2>EXAMPLES</H2>
-
-<P>
 
 The following example writes all the command arguments in a volatile
 stream, then it rereads the volatile stream one byte at a time:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 #include *stdio.h*
 #include *volatilestream.h*
-
+<P>
 int main(int argc, char *argv[]) {
-  FILE *f = volstream_open();
-  int c;
-  for (argv++; *argv; argv++)
-    fprintf(f, &quot;%s\n&quot;, *argv);
-  fseek(f, 0, SEEK_SET);
-  while ((c = getc(f)) != EOF)
-    putchar(c);
-  fclose(f);
+<BR>&nbsp;&nbsp;FILE&nbsp;*f&nbsp;=&nbsp;volstream_open();
+<BR>&nbsp;&nbsp;int&nbsp;c;
+<BR>&nbsp;&nbsp;for&nbsp;(argv++;&nbsp;*argv;&nbsp;argv++)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;fprintf(f,&nbsp;&quot;%s\n&quot;,&nbsp;*argv);
+<BR>&nbsp;&nbsp;fseek(f,&nbsp;0,&nbsp;SEEK_SET);
+<BR>&nbsp;&nbsp;while&nbsp;((c&nbsp;=&nbsp;getc(f))&nbsp;!=&nbsp;EOF)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;putchar(c);
+<BR>&nbsp;&nbsp;fclose(f);
 }
-
-</PRE>
 
 </DL>
 <P>
@@ -107,33 +91,28 @@ The following example has the same effect but it rereads the arguments
 as a memory buffer.
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 #include *stdio.h*
 #include *unistd.h*
 #include *volatilestream.h*
-
+<P>
 int main(int argc, char *argv[]) {
-  FILE *f = volstream_open();
-  int c;
-  for (argv++; *argv; argv++) {
-    fprintf(f, &quot;%s\n&quot;, *argv);
-  }
-  fflush(f);
-  ssize_t s;
-  void *buf;
-  volstream_getbuf(f, &amp;buf, &amp;s);
-  write(STDOUT_FILENO, buf, s);
-  fclose(f);
+<BR>&nbsp;&nbsp;FILE&nbsp;*f&nbsp;=&nbsp;volstream_open();
+<BR>&nbsp;&nbsp;int&nbsp;c;
+<BR>&nbsp;&nbsp;for&nbsp;(argv++;&nbsp;*argv;&nbsp;argv++)&nbsp;{
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;fprintf(f,&nbsp;&quot;%s\n&quot;,&nbsp;*argv);
+<BR>&nbsp;&nbsp;}
+<BR>&nbsp;&nbsp;fflush(f);
+<BR>&nbsp;&nbsp;ssize_t&nbsp;s;
+<BR>&nbsp;&nbsp;void&nbsp;*buf;
+<BR>&nbsp;&nbsp;volstream_getbuf(f,&nbsp;&amp;buf,&nbsp;&amp;s);
+<BR>&nbsp;&nbsp;write(STDOUT_FILENO,&nbsp;buf,&nbsp;s);
+<BR>&nbsp;&nbsp;fclose(f);
 }
-
-</PRE>
 
 </DL>
 <A NAME="lbAG">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli.
@@ -153,6 +132,6 @@ Project leader: Renzo Davoli.
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:08 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

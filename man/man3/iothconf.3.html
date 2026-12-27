@@ -1,0 +1,346 @@
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML><HEAD><TITLE>Man page of IOTHCONF</TITLE>
+</HEAD><BODY>
+<H1>IOTHCONF</H1>
+Section: Library Functions Manual (3)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
+<A HREF="/#/man/index">Return to Main Contents</A><HR>
+
+<A NAME="lbAB">&nbsp;</A>
+<H2>NAME</H2>
+
+ioth_config, ioth_resolvconf, ioth_newstackc - Internet of Threads
+stack configuration library
+<A NAME="lbAC">&nbsp;</A>
+<H2>SYNOPSIS</H2>
+
+#include &lt;<A HREF="file:///usr/include/iothconf.h">iothconf.h</A>&gt;
+<P>
+
+int ioth_config(struct ioth *stack, char *config);
+<P>
+
+struct ioth *ioth_newstackc(const char *stack_config);
+<P>
+
+char *ioth_resolvconf(struct ioth *stack, char *config);
+<P>
+
+These functions are provided by libiothconf.
+Link with -liothconf.
+<A NAME="lbAD">&nbsp;</A>
+<H2>DESCRIPTION</H2>
+
+The iothconf library provides a simple way to configure
+Internet of Threads networking stacks.
+All the configuration parameters are specified by a character string.
+iothconf can use four sources of data to configure an
+ioth stack:
+<DL COMPACT>
+<DT>&bull;<DD>
+static data (IPv4 and/or IPv6)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+DHCP (IPv4, RFC 2131 and 6843)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+router discovery (IPv6, RFC 4861)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+DHCPv6 (IPv6, RFC 8415 and 4704)
+<DL COMPACT><DT><DD>
+<DL COMPACT>
+<DT>ioth_config<DD>
+ioth_config configures the stack whose descriptor is
+stack using the parameters written in config.
+<DT>ioth_newstackc<DD>
+ioth_newstackc is a shortcut to create a stack and configure
+it.
+It is equivalent to a sequence ioth_newstack and
+ioth_config.
+<DT>ioth_resolvconf<DD>
+ioth_resolvconf retrieves a configuration string for the
+domain name resolution library.
+</DL>
+</DL>
+
+</DL>
+<A NAME="lbAE">&nbsp;</A>
+<H3>Configuration strings syntax</H3>
+
+ioth_config configuration string is a comma separated list of
+flags and variable assignments:
+<DL COMPACT>
+<DT>&bull;<DD>
+iface=... : select the interface e.g.&nbsp;iface=eth0
+(default value vde0)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+ifindex=... : id of the interface (it can be used instead of
+iface)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+fqdn=....
+: set the fully qualified domain name for dhcp, dhcpv6
+slaac-hash-autoconf
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+mac=... : (or macaddr) define the macaddr for eth
+here below.
+(e.g.&nbsp;eth,mac=10:a1:b2:c3:d4:e5)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+eth : turn on the interface (and set the MAC address if
+requested or a hash based MAC address if fqdn is defined)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+dhcp : (or dhcp4 or dhcpv4) use dhcp
+(IPv4)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+dhcp6 : (or dhcpv6) use dhcpv6 (for IPv6)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+rd : (or rd6) use the router discovery protocol
+(IPv6)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+slaac : use stateless auto-configuration (IPv6) (requires
+rd)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+auto : shortcut for eth,dhcp,dhcp6,rd
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+auto4 : (or autov4) shortcut for
+eth,dhcp
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+auto6 : (or autov6) shortcut for
+eth,dhcp6,rd
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+ip=..../.. : set a static address IPv4 or IPv6 and its prefix
+length example: ip=10.0.0.100/24 or
+ip=2001:760:1:2::100/64
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+gw=..... : set a static default route IPv4 or IPv6
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+dns=.... : set a static address for a DNS server
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+domain=.... : set a static domain for the dns search
+</DL>
+<P>
+
+ioth_newstackc supports all the options of ioth_config plus:
+<DL COMPACT>
+<DT>&bull;<DD>
+stack=... : to select the stack implementation;
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+vnl=... : to select the VDE network.
+</DL>
+<P>
+
+ioth_resolvconf configuration string is a comma separated
+list of variable assignments:
+<DL COMPACT>
+<DT>&bull;<DD>
+iface=... : select the interface e.g.&nbsp;iface=eth0
+(default value vde0)
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+ifindex=... : id of the interface (it can be used instead of
+iface)
+</DL>
+<A NAME="lbAF">&nbsp;</A>
+<H2>RETURN VALUE</H2>
+
+ioth_config returns -1 in case of error and or a mask of the
+following bits: each bit is set on if the corresponding configuration
+succeeded:
+<DL COMPACT>
+<DT>&bull;<DD>
+IOTHCONF_STATIC: static IP
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+IOTHCONF_ETH: Ethernet
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+IOTHCONF_DHCP: DHCPv4
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+IOTHCONF_DHCPV6: DHCPv6
+
+</DL>
+<P>
+
+
+<DL COMPACT>
+<DT>&bull;<DD>
+IOTHCONF_RD: neighbor discovery (router advertisement).
+</DL>
+<P>
+
+ioth_newstackc returns the IoTh descriptor, NULL in case of
+error
+<P>
+
+ioth_resolvconf returns a configuration string for the domain
+name resolution library.
+The syntax of the returned string is consistent with
+<A HREF="/#/man/man5/resolv.conf.5.html">resolv.conf</A>(5).
+(the string is dynamically allocated: use <A HREF="/#/man/man3/free.3.html">free</A>(3) to
+deallocate it) It returns NULL and errno = 0 if nothing changed since
+the previous call.
+In case of error it returns NULL and errno != 0
+<A NAME="lbAG">&nbsp;</A>
+<H2>SEE ALSO</H2>
+
+<A HREF="/#/man/man3/ioth.3.html">ioth</A>(3)
+<A NAME="lbAH">&nbsp;</A>
+<H2>AUTHOR</H2>
+
+VirtualSquare.
+Project leader: Renzo Davoli
+<P>
+
+<HR>
+<A NAME="index">&nbsp;</A><H2>Index</H2>
+<DL>
+<DT><A HREF="#lbAB">NAME</A><DD>
+<DT><A HREF="#lbAC">SYNOPSIS</A><DD>
+<DT><A HREF="#lbAD">DESCRIPTION</A><DD>
+<DL>
+<DT><A HREF="#lbAE">Configuration strings syntax</A><DD>
+</DL>
+<DT><A HREF="#lbAF">RETURN VALUE</A><DD>
+<DT><A HREF="#lbAG">SEE ALSO</A><DD>
+<DT><A HREF="#lbAH">AUTHOR</A><DD>
+</DL>
+<HR>
+This document was created by
+<A HREF="/cgi-bin/man/man2html">man2html</A>,
+using the manual pages.<BR>
+Time: 14:42:12 GMT, December 27, 2026
+</BODY>
+</HTML>

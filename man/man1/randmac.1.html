@@ -4,26 +4,19 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of RANDMAC</TITLE>
 </HEAD><BODY>
 <H1>RANDMAC</H1>
-Section: General Commands Manual (1)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: General Commands Manual (1)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 randmac - generate random MAC addresses
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<P>
-
 randmac [options]
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
-
-<P>
 
 randmac prints a random MAC address.
 This utility has been designed to give random MAC addresses to
@@ -58,31 +51,22 @@ Display a short help message and exit.
 <A NAME="lbAF">&nbsp;</A>
 <H2>EXAMPLE</H2>
 
-<P>
-
 Start a kvm VM using a random generated MAC address (while preserving
 the standard qemu's OUI)
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ qemu-system-x86_64 -accel kvm ... \
-  -device e1000,netdev=vde0,mac=`randmac -q` \
-  -netdev vde,id=vde0,sock=vde://
-
-</PRE>
+<BR>&nbsp;&nbsp;-device&nbsp;e1000,netdev=vde0,mac=`randmac&nbsp;-q`&nbsp;\
+<BR>&nbsp;&nbsp;-netdev&nbsp;vde,id=vde0,sock=vde://
 
 </DL>
 <A NAME="lbAG">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
-<P>
-
 <A HREF="/#/man/man1/qemu.1.html">qemu</A>(1)
 <A NAME="lbAH">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli.
@@ -103,6 +87,6 @@ Project leader: Renzo Davoli.
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

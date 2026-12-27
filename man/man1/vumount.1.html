@@ -4,27 +4,20 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of VUMOUNT</TITLE>
 </HEAD><BODY>
 <H1>VUMOUNT</H1>
-Section: General Commands Manual (1)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: General Commands Manual (1)<BR>Updated: December 2026<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 vumount - mount a filesystem or a resource
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<P>
-
 vumount [options ...]
 source destination
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
-
-<P>
 
 Everything is (or can be seen) as a file.
 It is part of the philosophy of UNIX.
@@ -32,7 +25,7 @@ The file hierarchy is the global naming facility.
 <P>
 
 VUOS follows this principle: VUOS modules use <A HREF="/#/man/man2/mount.2.html">mount</A>(2) not
-only to mount virtual filesystems but also to activate other virual
+only to mount virtual filesystems but also to activate other virtual
 services.
 The mountpoint, destination in the synopsis, is the name that
 will be used to identify the virtual entity/service.
@@ -40,7 +33,7 @@ will be used to identify the virtual entity/service.
 
 For example, in vudev it is possible to mount devices, in
 vunet the mountpoint is the name of the networking stack,
-<A HREF="/#/man/man1/vustack.1.html">vustack</A>(1) uses the path ofthe mountpoint to set the current
+<A HREF="/#/man/man1/vustack.1.html">vustack</A>(1) uses the path of the mountpoint to set the current
 stack for processes.
 <P>
 
@@ -49,8 +42,8 @@ The <A HREF="/#/man/man8/mount.8.html">mount</A>(8) command is a complex tool wh
 features like the management of /etc/fstab and /etc/mtab.
 <A HREF="/#/man/man8/mount.8.html">mount</A>(8) is a root setuid executable and performs security
 checks before the actual <A HREF="/#/man/man2/mount.2.html">mount</A>(2) syscall request.
-<A HREF="/#/man/man8/mount.8.html">mount</A>(8) can be used in VUOS in place of vumount but
-it requires the (virtual) real uid of the executing process to be 0
+<A HREF="/#/man/man8/mount.8.html">mount</A>(8) can be used in VUOS in place of vumount
+but it requires the (virtual) real uid of the executing process to be 0
 (root).
 e.g.&nbsp;<A HREF="/#/man/man1/vusu.1.html">vusu</A>(1) can be used to set the virtual real uid to 0.
 vumount has been designed for VUOS but can be used to run the
@@ -79,15 +72,94 @@ move a subtree to some other place
 mount a subtree and all submounts somewhere else
 </DL>
 <A NAME="lbAF">&nbsp;</A>
+<H2>FILE SYSTEM TYPES AND MODULES</H2>
+
+The file system type selects the VUOS module that manages the mount: the
+module whose name is a prefix of the type.
+For example the module vudev manages the type
+vudevpartx, vunet manages
+vunetvdestack, vufuse manages
+vufuse2fs.
+The module must be loaded first, using <A HREF="/#/man/man1/vu_insmod.1.html">vu_insmod</A>(1).
+<A NAME="lbAG">&nbsp;</A>
+<H2>MODULES AND PROGRAMS</H2>
+
+A file system type module.program means
+that the service of the module is provided by a program which mounts by
+itself:
+<DL COMPACT>
+<DT><DD>
+
+vumount -t module.program -o options source destination
+
+</DL>
+<P>
+
+runs
+<DL COMPACT>
+<DT><DD>
+
+program source destination -o options
+
+</DL>
+<P>
+
+and returns its exit status.
+The options are those given by -o, plus ro or
+rw for -r or -w.
+The program is searched in the PATH.
+<P>
+
+For example, the module fuse provides a virtual
+/dev/fuse, so that unmodified FUSE daemons
+(e.g.&nbsp;fuse2fs, sshfs) implement FUSE file
+systems.
+As <A HREF="/#/man/man8/mount.fuse3.8.html">mount.fuse3</A>(8) does for the kernel,
+vumount -t fuse.fuse2fs -o rw image /mnt runs the daemon
+fuse2fs image /mnt -o rw.
+The daemon mounts the file system and goes in background:
+vumount returns when the file system is mounted.
+<A NAME="lbAH">&nbsp;</A>
+<H2>DIAGNOSTICS</H2>
+
+When a mount fails, vumount explains why, if it can:
+<DL COMPACT>
+<DT>module module is not loaded (vu_insmod module)<DD>
+no loaded module manages the file system type: without a module the
+mount is not virtualized, and the error returned by the kernel
+(e.g.&nbsp;Operation not permitted) is misleading.
+<DT>unknown file system type fstype<DD>
+the module is loaded, but it does not provide this file system type.
+<DT>not running in VUOS<DD>
+vumount is not running in a VUOS session
+(<A HREF="/#/man/man1/umvu.1.html">umvu</A>(1)).
+</DL>
+<A NAME="lbAI">&nbsp;</A>
+<H2>EXIT STATUS</H2>
+
+vumount returns 0 if the file system has been mounted, 1
+otherwise.
+<A NAME="lbAJ">&nbsp;</A>
+<H2>EXAMPLES</H2>
+
+<DL COMPACT>
+<DT><DD>
+
+$ vu_insmod vufuse
+$ vumount -t vufuse2fs -o rw image.ext4 /mnt
+<P>
+$ vu_insmod fuse
+$ vumount -t fuse.fuse2fs -o rw image.ext4 /mnt
+$ vumount -t fuse.sshfs <A HREF="mailto:user@host">user@host</A>:/dir /mnt
+
+</DL>
+<A NAME="lbAK">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
-<P>
-
-<A HREF="/#/man/man1/umvu.1.html">umvu</A>(1), <A HREF="/#/man/man1/vu_insmod.1.html">vu_insmod</A>(1), <A HREF="/#/man/man1/vu_lsmod.1.html">vu_lsmod</A>(1), <A HREF="/#/man/man1/vu_rmmod.1.html">vu_rmmod</A>(1), <A HREF="/#/man/man1/vuumount.1.html">vuumount</A>(1), <A HREF="/#/man/man1/vudebug.1.html">vudebug</A>(1)
-<A NAME="lbAG">&nbsp;</A>
+<A HREF="/#/man/man1/umvu.1.html">umvu</A>(1), <A HREF="/#/man/man1/vu_insmod.1.html">vu_insmod</A>(1), <A HREF="/#/man/man1/vu_lsmod.1.html">vu_lsmod</A>(1), <A HREF="/#/man/man1/vu_rmmod.1.html">vu_rmmod</A>(1), <A HREF="/#/man/man1/vuumount.1.html">vuumount</A>(1),
+<A HREF="/#/man/man1/vudebug.1.html">vudebug</A>(1), <A HREF="/#/man/man8/mount.fuse3.8.html">mount.fuse3</A>(8)
+<A NAME="lbAL">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli
@@ -100,13 +172,18 @@ Project leader: Renzo Davoli
 <DT><A HREF="#lbAC">SYNOPSIS</A><DD>
 <DT><A HREF="#lbAD">DESCRIPTION</A><DD>
 <DT><A HREF="#lbAE">OPTIONS</A><DD>
-<DT><A HREF="#lbAF">SEE ALSO</A><DD>
-<DT><A HREF="#lbAG">AUTHOR</A><DD>
+<DT><A HREF="#lbAF">FILE SYSTEM TYPES AND MODULES</A><DD>
+<DT><A HREF="#lbAG">MODULES AND PROGRAMS</A><DD>
+<DT><A HREF="#lbAH">DIAGNOSTICS</A><DD>
+<DT><A HREF="#lbAI">EXIT STATUS</A><DD>
+<DT><A HREF="#lbAJ">EXAMPLES</A><DD>
+<DT><A HREF="#lbAK">SEE ALSO</A><DD>
+<DT><A HREF="#lbAL">AUTHOR</A><DD>
 </DL>
 <HR>
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

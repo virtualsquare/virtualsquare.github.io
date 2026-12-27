@@ -1,0 +1,677 @@
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML><HEAD><TITLE>Man page of IOTHNAMED.CONF</TITLE>
+</HEAD><BODY>
+<H1>IOTHNAMED.CONF</H1>
+Section: File Formats Manual (5)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
+<A HREF="/#/man/index">Return to Main Contents</A><HR>
+
+<A NAME="lbAB">&nbsp;</A>
+<H2>NAME</H2>
+
+<A HREF="/#/man/man5/iothnamed.conf.5.html">iothnamed.conf</A>(5) - <A HREF="/#/man/man1/iothnamed.1.html">iothnamed</A>(1) configuration file.
+<A NAME="lbAC">&nbsp;</A>
+<H2>DESCRIPTION</H2>
+
+The configuration file has several sections: stack, dns, auth, static,
+option
+<P>
+
+Comments can be inserted using lines beginning by #.
+<A NAME="lbAD">&nbsp;</A>
+<H3>stack section</H3>
+
+Following the idea of Internet of Threads it is possible to specify
+which stacks are used to provide the service and to forward the
+requests.
+Stack specifications are provided using the syntax of
+newstackc (see <A HREF="/#/man/man3/iothconf.3.html">iothconf</A>(3))
+<P>
+
+It is not possible to define a stack twice (so either stack
+or at least one of rstack fstack can be
+specified.)
+A stack definition can be split on several lines.
+The stack and vnl options must appear in the first
+line.
+If a stack definition is omitted the stack provided by the kernel is
+used.
+<P>
+
+e.g.:
+<DL COMPACT>
+<DT><DD>
+
+rstack    stack=vdestack,vnl=<A HREF="vde:///tmp/hub">vde:///tmp/hub</A>
+rstack    mac=80:01:01:01:01:01,eth
+rstack    ip=192.168.1.24/24
+fstack    stack=kernel
+
+</DL>
+<A NAME="lbAE">&nbsp;</A>
+<H3>dns section</H3>
+
+Set the IP address/addresses of the DNS servers to forward queries when
+required.
+Up to three IP addresses can be listed.
+<P>
+
+e.g.:
+<DL COMPACT>
+<DT><DD>
+
+dns       8.8.8.8
+dns       80.80.80.80
+dns      2620:119:35::35
+
+</DL>
+<A NAME="lbAF">&nbsp;</A>
+<H3>net section</H3>
+
+This section assign names to ranges of addresses.
+Up to 64 names can be defined.
+<P>
+
+e.g.:
+<DL COMPACT>
+<DT><DD>
+
+net       world ::/0
+net       local 192.168.1.0/24
+net       local 10.0.10.0/24
+net       local6 2001:760:2e00:ff00::/64
+
+</DL>
+<P>
+
+the name world matches any IPv6 address.
+The net name local defines the IPv4 addresses 192.168.1.x and
+10.0.10.x.
+local6 matches 2001:760:2e00:ff00::/64.
+<A NAME="lbAG">&nbsp;</A>
+<H3>auth section</H3>
+
+This section plays a central role.
+It defines which services are provided depending on the ip address of
+the sender who issues the name resolution request.
+<DL COMPACT>
+<DT>&bull;<DD>
+auth accept defines the address ranges allowed to use TCP
+queries e.g.&nbsp;only hosts in local (192.168.1.x and 10.0.10.x in the
+example above) are allowed to send TCP requests:
+<DT><DD>
+
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accept&nbsp;local
+
+<DT>&bull;<DD>
+auth error An error is returned when a query for a specified
+name/domain is received from an address space.
+e.g.&nbsp;queries for the host test.err (no heading dot) and all the
+hosts/subdomain of .test.err (heading dot) return an error when the
+requests come from local, 192.168.1.x and 10.0.10.x in the
+example above.
+<DT><DD>
+
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error&nbsp;local&nbsp;test.err
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error&nbsp;local&nbsp;.test.err
+
+<DT>&bull;<DD>
+auth static These definitions state who is allowed to query
+for static addresses.
+The actual name to address or reverse mappings are defined in the
+following static section.
+Here only the access control is defined.
+e.g.&nbsp;the following configuration lines permit to retrieve static
+definitions of hosts in the domain .foo.bar from any IPv6 address and
+from IPv4 addresses matching the local definition.
+Moreover the reverse resolution for addresses in 10.20.30.0/24 and
+2001::0/6 is permitted from any IPv6 address.
+So queries like 40.30.20.10.inaddr.arpa and
+.....0.0.0.0.0.0.0.0.0.0.0.0.0.1.0.0.2.ip6.arpa are permitted.
+<DT><DD>
+
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static&nbsp;local,world&nbsp;.foo.bar
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static&nbsp;world&nbsp;10.20.30.0/24
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static&nbsp;world&nbsp;2001::0/64
+
+<DT>&bull;<DD>
+auth hash Authorize/enable the hash based resolution.
+e.g.&nbsp;The following definitions enable the resolution of hosts in the
+domain .htest.v2.cs.unibo.it using the base address 2002::1 and hosts in
+the domain .hash.v2.cs.unibo.it using the base address to be the address
+hash.map.v2.cs.unibo.it (in this latter case the actual address is
+retrieved using a dns query).
+<DT><DD>
+
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hash&nbsp;world&nbsp;.htest.v2.cs.unibo.it&nbsp;2002::1
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hash&nbsp;world&nbsp;.hash.v2.cs.unibo.it&nbsp;hash.map.v2.cs.unibo.it
+
+<DT>&bull;<DD>
+hrev Authorize/enable the reverse resolution of hash based
+addresses.
+e.g.&nbsp;The following definitions enable the reverse resolution for the
+networks of the auth hash example.
+<DT><DD>
+
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hrev&nbsp;world&nbsp;2002::1/64
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hrev&nbsp;world&nbsp;hash.map.v2.cs.unibo.it/64
+
+<DT>&bull;<DD>
+otip Authorize/enable the one time ip (otip) based
+resolution.
+The name resolution changes during the time, Only legitimate users
+knowing the password can compute the current address of a server.
+e.g.&nbsp;Only local queries can have the current address computed using the
+password pwd:
+<DT><DD>
+
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otip&nbsp;local&nbsp;.otip.v2.cs.unibo.it&nbsp;2003::1&nbsp;pwd
+
+<DT>&bull;<DD>
+cache Define which addresses can retrieve cached record.
+e.g.&nbsp;queries coming from addresses in local can retrieve
+data for any domain (.):
+<DT><DD>
+
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cache&nbsp;local&nbsp;.
+
+<DT>&bull;<DD>
+fwd Define which queries can be fowarded depending on the
+address of the querier: e.g.&nbsp;queries coming from addresses in
+local can be forwarded.
+<DT><DD>
+
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fwd&nbsp;local&nbsp;.
+
+</DL>
+<A NAME="lbAH">&nbsp;</A>
+<H3>static section</H3>
+
+This section permits to define static mappings.
+<P>
+
+e.g.:
+<DL COMPACT>
+<DT><DD>
+
+static    A    test.foo.bar 10.20.30.40
+static    AAAA test.foo.bar 2001::1
+static    PTR  10.20.30.40 test.foo.bar
+static    PTR  2001::1 test.foo.bar
+static    CNAME  tost.foo.bar test.foo.bar
+static    NS  dom.foo.bar dns.foo.bar
+static    MX  test.foo.bar 10 mail.foo.bar
+static    TXT  test.foo.bar &quot;sempre caro mi fu quest'ermo colle&quot; &quot;long string&quot;
+
+</DL>
+<P>
+
+Note that PTR records use the convenient numeric address encoding as a
+shortcut for names ot the type ....inaddr.arpa or ....ip6.arpa.
+<A NAME="lbAI">&nbsp;</A>
+<H3>option section</H3>
+
+<DL COMPACT>
+<DT>&bull;<DD>
+option hrevmode defines the policy to store the reverse
+mapping for hash resolutions.
+There are four supported choices: always (the result of any
+hash resolution is stored for the later reverse resolution),
+net (store the mapping for queries coming from the same /64
+network), same (store the mapping ony when the requst comes
+from the same address, the node is askign for its own address),
+never.
+<DT>&bull;<DD>
+option hashttl defines the ttl value for hash generated
+addresses.
+<DT>&bull;<DD>
+option tcplistenbacklog defines the backlog queue length for
+the tcp connection requests (it is the argument of <A HREF="/#/man/man2/listen.2.html">listen</A>(2)).
+<DT>&bull;<DD>
+option tcptimeout defines the timeout in seconds to drop idle
+tcp connections.
+</DL>
+<A NAME="lbAJ">&nbsp;</A>
+<H2>EXAMPLES</H2>
+
+<A NAME="lbAK">&nbsp;</A>
+<H3>static local names + proxy + cache</H3>
+
+The following configuration file named local+forward.rc sets
+up theiothnamed dns server to run as a caching proxy for
+local clients.
+The server also defines some local names for direct and reverse
+resolution.
+<DL COMPACT>
+<DT><DD>
+
+# The service is provided for queriers reaching this server on the
+# vde network <A HREF="vde:///tmp/hub,">vde:///tmp/hub,</A> IP address 192.168.1.24.
+rstack    stack=vdestack,vnl=<A HREF="vde:///tmp/hub">vde:///tmp/hub</A>
+rstack    mac=80:01:01:01:01:01,eth
+rstack    ip=192.168.1.24/24
+# The kernel stack is used to forward requests to remote dns servers
+fstack    stack=kernel
+<P>
+# forward requests using IPv4 packets to 8.8.8.8 or 80.80.80.80
+dns       8.8.8.8
+dns       80.80.80.80
+<P>
+# the net name 'local' defines the ip range 192.168.1.0/24
+net       local 192.168.1.0/24
+<P>
+# clients from 'local' are allowed to send tcp dns requests
+auth      accept local
+# clients from 'local' can receive replies for names xxxx.test.local
+auth      static local .test.local
+# clients from 'local' can receive replies for names 1.168.192.in-addr.arpa
+auth      static local 192.168.1.0/24
+# search in the cache (forwarded query results are cached)
+auth      cache local .
+# requests from 'local' can be forwarded
+auth      fwd local .
+<P>
+<P>
+# static definitions
+static    A one.test.local 192.168.1.1
+static    A two.test.local 192.168.1.2
+# static definitions for reverse resolution
+static    PTR 192.168.1.1 one.test.local
+static    PTR 192.168.1.2 two.test.local
+
+</DL>
+<P>
+
+In order to test this configuration start the vde network, e.g.:
+<DL COMPACT>
+<DT><DD>
+
+vde_plug null:// <A HREF="hub:///tmp/hub">hub:///tmp/hub</A>
+
+</DL>
+<P>
+
+in another terminal window run the iothnamed server:
+<DL COMPACT>
+<DT><DD>
+
+iothnamed local+forward.rc
+
+</DL>
+<P>
+
+in a third terminal window start a vdens and configure it:
+<DL COMPACT>
+<DT><DD>
+
+vdens -R 192.168.1.24 <A HREF="vde:///tmp/hub">vde:///tmp/hub</A>
+ip addr add 192.168.1.1/24 dev vde0
+ip link set vde0 up
+ip link set lo up
+
+</DL>
+<P>
+
+Now in the vdens it is possible to query the iothnamed server using
+host or dig.
+it is also possible to use iothnamed to run network clients and servers.
+<DL COMPACT>
+<DT><DD>
+
+$ host prep.ai.mit.edu
+prep.ai.mit.edu is an alias for <A HREF="ftp://ftp.gnu.org">ftp.gnu.org</A>.
+<A HREF="ftp://ftp.gnu.org">ftp.gnu.org</A> has address 209.51.188.20
+<A HREF="ftp://ftp.gnu.org">ftp.gnu.org</A> has IPv6 address 2001:470:142:3::b
+$ ping one.test.local
+PING one.test.local (192.168.1.1) 56(84) bytes of data.
+64 bytes from one.test.local (192.168.1.1): icmp_seq=1 ttl=64 time=0.038 ms
+64 bytes from one.test.local (192.168.1.1): icmp_seq=2 ttl=64 time=0.061 ms
+
+</DL>
+<A NAME="lbAL">&nbsp;</A>
+<H3>delegated subdomain</H3>
+
+In this example the domain dom.v2.cs.unibo.it has been delegated to the
+public IP addresses 130.136.31.250 and 2001:760:2e00:ff00::fd
+<P>
+
+(in order to test this example on your environment, IP addresses and
+domain names should be modified to be consistent with your scenario)
+<P>
+
+Here is the delegated.rc configuration file.
+<DL COMPACT>
+<DT><DD>
+
+# the name 'world' matches any IPv6 or IPv4 address.
+net       world ::/0
+<P>
+# the static definition for names xxxx.dom.v2.cs.unibo.it
+# are available for everybody
+auth      static world .dom.v2.cs.unibo.it
+<P>
+static    A one.dom.v2.cs.unibo.it 192.168.1.1
+static    AAAA one.dom.v2.cs.unibo.it fc00::1
+static    A two.dom.v2.cs.unibo.it 192.168.1.2
+static    AAAA two.dom.v2.cs.unibo.it fc00::2
+
+</DL>
+<P>
+
+Run iothnamed on a host/namespace which owns the IP addresses
+used in the subdomain delegation:
+<DL COMPACT>
+<DT><DD>
+
+# ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/loopback&nbsp;00:00:00:00:00:00&nbsp;brd&nbsp;00:00:00:00:00:00
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet&nbsp;127.0.0.1/8&nbsp;scope&nbsp;host&nbsp;lo
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;::1/128&nbsp;scope&nbsp;host
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+2: vde0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/ether&nbsp;f2:09:f8:ff:cb:f4&nbsp;brd&nbsp;ff:ff:ff:ff:ff:ff
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet&nbsp;130.136.31.250/24&nbsp;scope&nbsp;global&nbsp;vde0
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;2001:760:2e00:ff00::fd/64&nbsp;scope&nbsp;global
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;2001:760:2e00:ff00:f009:f8ff:feff:cbf4/64&nbsp;scope&nbsp;global&nbsp;dynamic&nbsp;mngtmpaddr
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;86331sec&nbsp;preferred_lft&nbsp;14331sec
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;fe80::f009:f8ff:feff:cbf4/64&nbsp;scope&nbsp;link
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+# ip route
+default via 130.136.31.1 dev vde0
+130.136.31.0/24 dev vde0 proto kernel scope link src 130.136.31.250
+# ip -f inet6 route
+2001:760:2e00:ff00::/64 dev vde0 proto kernel metric 256 expires 86397sec pref medium
+fe80::/64 dev vde0 proto kernel metric 256 pref medium
+default via fe80::2851:20ff:fe4b:b7a5 dev vde0 proto ra metric 1024 expires 297sec hoplimit 64 pref medium
+# iothnamed delegated.rc
+
+</DL>
+<P>
+
+From a random host connected to the Internet:
+<DL COMPACT>
+<DT><DD>
+
+$ host one.dom.v2.cs.unibo.it
+one.dom.v2.cs.unibo.it has address 192.168.1.1
+one.dom.v2.cs.unibo.it has IPv6 address fc00::1
+
+</DL>
+<P>
+
+iothnamed can also run as a internet of threads
+process (instead of a real host or a namespace).
+Just prepend in the configuration file the definition of rstack:
+<DL COMPACT>
+<DT><DD>
+
+rstack    stack=vdestack,vnl=<A HREF="vde:///tmp/hub">vde:///tmp/hub</A>
+rstack    mac=80:01:01:01:01:01,eth
+rstack    ip=130.136.31.250/24,gw=130.136.31.1
+rstack    ip=2001:760:2e00:ff00::fd/64,ip=2001:760:2e00:ff00::ff/64
+
+</DL>
+<A NAME="lbAM">&nbsp;</A>
+<H3>hash based IPv6 addresses (for local addresses)</H3>
+
+Here is the localhash+forward.rc configuration file:
+<DL COMPACT>
+<DT><DD>
+
+rstack    stack=vdestack,vnl=<A HREF="vde:///tmp/hub">vde:///tmp/hub</A>
+rstack    mac=80:01:01:01:01:01,eth
+rstack    ip=192.168.1.24/24
+rstack    ip=fc00::24/64
+fstack    stack=kernel
+<P>
+dns       8.8.8.8
+dns       80.80.80.80
+<P>
+net       local 192.168.1.0/24
+net       local fc00::/64
+auth      accept local
+<P>
+# define the base address as a static record
+auth      static local hash.local
+static    AAAA hash.local fc00::
+<P>
+auth      hash local .hash.local hash.local
+auth      hrev local hash.local/64
+<P>
+# alt. without static definition of the base addr:
+# auth      hash local .hash.local fc00::
+# auth      hrev local fc00::/64
+<P>
+auth      cache local .
+auth      fwd local .
+<P>
+option hrevmode always
+
+</DL>
+<P>
+
+Start the iothnamed server:
+<DL COMPACT>
+<DT><DD>
+
+iothnamed localhash+forward.rc
+
+</DL>
+<P>
+
+Start a vdens and configure it to perform some tests:
+<DL COMPACT>
+<DT><DD>
+
+$ vdens -R fc00::24 <A HREF="vde:///tmp/hub">vde:///tmp/hub</A>
+$ ip addr add fc00::1/64 dev vde0
+$ ip link set vde0 up
+$ ip link set lo up
+$ host renzo.hash.local
+renzo.hash.local has IPv6 address fc00::4cc:8049:6765:d03a
+$ host hic_sunt_leones.hash.local
+hic_sunt_leones.hash.local has IPv6 address fc00::9c8f:74b4:705f:6512
+$ host fc00::9c8f:74b4:705f:6512
+2.1.5.6.f.5.0.7.4.b.4.7.f.8.c.9.0.0.0.0.0.0.0.0.0.0.0.0.0.0.c.f.ip6.arpa domain name pointer hic_sunt_leones.hash.local.
+
+</DL>
+<P>
+
+Any name having a .hash.local suffix is resolved as a hash
+based address.
+In order to define a new network node (host, namespace or process) just
+decide its name and assign it the correspondent IPv6 hash computed
+address.
+The name resolution process will work without any specific
+configuration.
+<A NAME="lbAN">&nbsp;</A>
+<H3>hash based IPv6 addresses (with delegation)</H3>
+
+The scenario is the combination of the two previous examples.
+In this case the domain hash.v2.cs.unibo.it has been delegated to
+2001:760:2e00:ff00::fd and 130.136.31.253, while the reverse resolution
+of 2001:760:2e00:ff00::/64 has been delegated to 2001:760:2e00:ff00::ff.
+<P>
+
+Here is the delegated+hash.rc file:
+<DL COMPACT>
+<DT><DD>
+
+net       world ::/0
+<P>
+# define glue record (for base address)
+auth      static world hash.v2.cs.unibo.it
+static    AAAA hash.v2.cs.unibo.it 2001:760:2e00:ff00::
+<P>
+auth      hash world .hash.v2.cs.unibo.it hash.v2.cs.unibo.it
+auth      hrev world hash.v2.cs.unibo.it/64
+<P>
+option hrevmode always
+
+</DL>
+<P>
+
+Start iothnamed in a properly configured host/namespace:
+<DL COMPACT>
+<DT><DD>
+
+# ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/loopback&nbsp;00:00:00:00:00:00&nbsp;brd&nbsp;00:00:00:00:00:00
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet&nbsp;127.0.0.1/8&nbsp;scope&nbsp;host&nbsp;lo
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;::1/128&nbsp;scope&nbsp;host
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+2: vde0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/ether&nbsp;46:9f:c6:9c:8b:6a&nbsp;brd&nbsp;ff:ff:ff:ff:ff:ff
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet&nbsp;130.136.31.253/24&nbsp;scope&nbsp;global&nbsp;vde0
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;2001:760:2e00:ff00::ff/64&nbsp;scope&nbsp;global
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;2001:760:2e00:ff00::fd/64&nbsp;scope&nbsp;global
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;inet6&nbsp;fe80::449f:c6ff:fe9c:8b6a/64&nbsp;scope&nbsp;link
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid_lft&nbsp;forever&nbsp;preferred_lft&nbsp;forever
+# iothnamed delegated+hash.rc
+
+</DL>
+<P>
+
+Now from a random host on the internet if is possible to query for any
+name something.hash.v2.cs.unibo.it, e.g.
+<DL COMPACT>
+<DT><DD>
+
+$ host renzo.hash.v2.cs.unibo.it
+renzo.hash.v2.cs.unibo.it has IPv6 address 2001:760:2e00:ff00:6066:4f84:db3e:c9cb
+$ host lucia.hash.v2.cs.unibo.it
+lucia.hash.v2.cs.unibo.it has IPv6 address 2001:760:2e00:ff00:cf1:1fe9:aad4:e838
+$ host whatever-you-want.hash.v2.cs.unibo.it
+whatever-you-want.hash.v2.cs.unibo.it has IPv6 address 2001:760:2e00:ff00:542d:ffcb:17e:8fa7
+
+</DL>
+<P>
+
+The reverse resolution is also available (provided it queries for an
+address of a name already queried in the past):
+<DL COMPACT>
+<DT><DD>
+
+$ host 2001:760:2e00:ff00:542d:ffcb:17e:8fa7
+7.a.f.8.e.7.1.0.b.c.f.f.d.2.4.5.0.0.f.f.0.0.e.2.0.6.7.0.1.0.0.2.ip6.arpa domain name pointer whatever-you-want.hash.v2.cs.unibo.it.
+
+</DL>
+<A NAME="lbAO">&nbsp;</A>
+<H3>OTIP (one time IP) and forward.</H3>
+
+This configuration can be used to provide access to otip protected
+services.
+Domain names like renzo.otip or anything.otip are
+translated to the current IP address of the service.
+(These addresses change after 32 secs).
+<P>
+
+This is the otip+forward.rc file:
+<DL COMPACT>
+<DT><DD>
+
+rstack    stack=vdestack,vnl=<A HREF="vde:///tmp/hub">vde:///tmp/hub</A>
+rstack    mac=80:01:01:01:01:01,eth
+rstack    ip=192.168.1.24/24
+rstack    ip=fc00::24/64
+fstack    stack=kernel
+<P>
+dns       8.8.8.8
+dns       80.80.80.80
+<P>
+net       local 192.168.1.0/24
+net       local fc00::/64
+auth      accept local
+<P>
+auth      otip local .otip 2001:760:2e00:ff00:: mypassword
+<P>
+auth      cache local .
+auth      fwd local .
+
+</DL>
+<P>
+
+Let us test the configuration.
+<P>
+
+Start the iothnamed server:
+<DL COMPACT>
+<DT><DD>
+
+iothnamed otip+forward.rc
+
+</DL>
+<P>
+
+Start and configure a vdens session (e.g.&nbsp;VNL=<A HREF="vde:///tmp/hub,">vde:///tmp/hub,</A> ip addr
+fc00::1/64, dns=fc00::24).
+In this vdens session:
+<DL COMPACT>
+<DT><DD>
+
+$ host renzo.otip
+renzo.otip has IPv6 address 2001:760:2e00:ff00:e8be:1b1f:6545:8d12
+
+</DL>
+<P>
+
+wait 32 secs or more
+<DL COMPACT>
+<DT><DD>
+
+$ host renzo.otip
+renzo.otip has IPv6 address 2001:760:2e00:ff00:64c6:30b9:3f3a:14d7
+
+</DL>
+<A NAME="lbAP">&nbsp;</A>
+<H2>SEE ALSO</H2>
+
+<A HREF="/#/man/man1/iothnamed.1.html">iothnamed</A>(1)
+<A NAME="lbAQ">&nbsp;</A>
+<H2>AUTHOR</H2>
+
+VirtualSquare.
+Project leader: Renzo Davoli.
+<P>
+
+<HR>
+<A NAME="index">&nbsp;</A><H2>Index</H2>
+<DL>
+<DT><A HREF="#lbAB">NAME</A><DD>
+<DT><A HREF="#lbAC">DESCRIPTION</A><DD>
+<DL>
+<DT><A HREF="#lbAD">stack section</A><DD>
+<DT><A HREF="#lbAE">dns section</A><DD>
+<DT><A HREF="#lbAF">net section</A><DD>
+<DT><A HREF="#lbAG">auth section</A><DD>
+<DT><A HREF="#lbAH">static section</A><DD>
+<DT><A HREF="#lbAI">option section</A><DD>
+</DL>
+<DT><A HREF="#lbAJ">EXAMPLES</A><DD>
+<DL>
+<DT><A HREF="#lbAK">static local names + proxy + cache</A><DD>
+<DT><A HREF="#lbAL">delegated subdomain</A><DD>
+<DT><A HREF="#lbAM">hash based IPv6 addresses (for local addresses)</A><DD>
+<DT><A HREF="#lbAN">hash based IPv6 addresses (with delegation)</A><DD>
+<DT><A HREF="#lbAO">OTIP (one time IP) and forward.</A><DD>
+</DL>
+<DT><A HREF="#lbAP">SEE ALSO</A><DD>
+<DT><A HREF="#lbAQ">AUTHOR</A><DD>
+</DL>
+<HR>
+This document was created by
+<A HREF="/cgi-bin/man/man2html">man2html</A>,
+using the manual pages.<BR>
+Time: 14:42:12 GMT, December 27, 2026
+</BODY>
+</HTML>

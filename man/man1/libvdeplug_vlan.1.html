@@ -4,26 +4,19 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of LIBVDEPLUG_VLAN</TITLE>
 </HEAD><BODY>
 <H1>LIBVDEPLUG_VLAN</H1>
-Section: General Commands Manual (1)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: General Commands Manual (1)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 libvdeplug_vlan - vdeplug nested module: VLAN (802.1Q)
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<P>
-
 libvdeplug_vlan.so
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
-
-<P>
 
 This is a libvdeplug module implementing VLANs (IEEE 802.1Q).
 <P>
@@ -34,8 +27,8 @@ but by the plugin (attached to the VM).
 <P>
 
 This module of libvdeplug4 can be used in any program supporting vde
-like vde_plug, vdens, kvm, qemu,
-user-mode-linux and virtualbox.
+like vde_plug, vdens, kvm,
+qemu, user-mode-linux and virtualbox.
 <P>
 
 The vde_plug_url syntax of this module is the following:
@@ -97,11 +90,8 @@ Use the ethernet type 0x88A8 for the double tagging protool 802.1ad
 
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-  <A HREF="vlan://3{tap://mytap}">vlan://3{tap://mytap}</A>
-
-</PRE>
+<BR>&nbsp;&nbsp;<A HREF="vlan://3{tap://mytap}">vlan://3{tap://mytap}</A>
 
 </DL>
 <P>
@@ -109,11 +99,8 @@ Use the ethernet type 0x88A8 for the double tagging protool 802.1ad
 The VM is connected to vlan 3 and receives only traffic from here.
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-  <A HREF="vlan://3[untag=4/trunk/tag=10:11-12:12-11]{vde:///tmp/myswitch}">vlan://3[untag=4/trunk/tag=10:11-12:12-11]{vde:///tmp/myswitch}</A>
-
-</PRE>
+<BR>&nbsp;&nbsp;<A HREF="vlan://3[untag=4/trunk/tag=10:11-12:12-11]{vde:///tmp/myswitch}">vlan://3[untag=4/trunk/tag=10:11-12:12-11]{vde:///tmp/myswitch}</A>
 
 </DL>
 <P>
@@ -124,11 +111,8 @@ The vlan also receives traffic from VLANs 10, 11 and 12.
 VLANs 11 and 12 are switched.
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
-  vdens <A HREF="vlan://4{vlan://5/qinq{vxvde://234.1.2.3}}">vlan://4{vlan://5/qinq{vxvde://234.1.2.3}}</A>
-
-</PRE>
+<BR>&nbsp;&nbsp;vdens&nbsp;<A HREF="vlan://4{vlan://5/qinq{vxvde://234.1.2.3}}">vlan://4{vlan://5/qinq{vxvde://234.1.2.3}}</A>
 
 </DL>
 <P>
@@ -138,16 +122,12 @@ the QinQ VLAN 5.
 <A NAME="lbAG">&nbsp;</A>
 <H2>NOTICE</H2>
 
-<P>
-
 Virtual Distributed Ethernet is not related in any way with <A HREF="http://www.vde.com">www.vde.com</A>
 ("Verband der Elektrotechnik, Elektronik und
 Informationstechnik" i.e.&nbsp;the German "Association for
 Electrical, Electronic &amp; Information Technologies").
 <A NAME="lbAH">&nbsp;</A>
 <H2>SEE ALSO</H2>
-
-<P>
 
 <A HREF="/#/man/man1/vde_plug.1.html">vde_plug</A>(1)
 <P>
@@ -167,6 +147,6 @@ Electrical, Electronic &amp; Information Technologies").
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

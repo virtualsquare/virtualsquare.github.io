@@ -4,22 +4,17 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of LIBVDESLIRPFWD</TITLE>
 </HEAD><BODY>
 <H1>LIBVDESLIRPFWD</H1>
-Section: Library Functions Manual (3)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: Library Functions Manual (3)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 vdeslirp_add_fwd, vdeslirp_remove_fwd, vdeslirp_add_unixfwd,
 vdeslirp_remove_unixfwd, vdeslirp_add_cmdexec - simple API for slirp,
 port forwarding
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
-
-<P>
 
 #include *libvdeslirp.h*
 <P>
@@ -53,8 +48,6 @@ guest_addr, int guest_port);
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-<P>
-
 Slirp, see <A HREF="/#/man/man3/libvdelirp.3.html">libvdelirp</A>(3), is a TCP/IP emulator.
 Slirp generates a virtual network using standard user privileges (no
 need for root access of CAP_NET_ADMIN).
@@ -78,7 +71,8 @@ All the connections from a node of the virtual network to
 guest_addr and guest_port will be diverted to the
 PF_UNIX bound to the pathname path.
 This feature is commonly used to run X-window clients in the virtual
-network (e.g.&nbsp;the value of path could be /tmp/.X11-unix/X0).
+network (e.g.&nbsp;the value of path could be
+/tmp/.X11-unix/X0).
 <P>
 
 If libslirp does not support slirp_add_unix,
@@ -97,29 +91,22 @@ vdeslirp_remove_cmdexec removes a command forwarding service.
 <A NAME="lbAE">&nbsp;</A>
 <H2>RETURN VALUE</H2>
 
-<P>
-
 All these functions return 0 in case of success, -1 otherwise (and
 errno is set consequently).
-vdeslirp_remove_cmdexec and vdeslirp_remove_unixfwd
-return -1 and set errno to ENOSYS if libslirp does not support
+vdeslirp_remove_cmdexec and
+vdeslirp_remove_unixfwd return -1 and set errno to
+ENOSYS if libslirp does not support
 slirp_remove_guestfwd.
 <A NAME="lbAF">&nbsp;</A>
 <H2>SEE ALSO</H2>
-
-<P>
 
 <A HREF="/#/man/man3/libvdeslirp.3.html">libvdeslirp</A>(3), <A HREF="/#/man/man3/libvdeslirpcfg.3.html">libvdeslirpcfg</A>(3)
 <A NAME="lbAG">&nbsp;</A>
 <H2>BUGS</H2>
 
-<P>
-
 Bug reports should be addressed to *<A HREF="mailto:info@virtualsquare.org">info@virtualsquare.org</A>*
 <A NAME="lbAH">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli.
@@ -140,6 +127,6 @@ Project leader: Renzo Davoli.
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

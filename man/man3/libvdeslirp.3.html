@@ -4,21 +4,16 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of LIBVDESLIRP</TITLE>
 </HEAD><BODY>
 <H1>LIBVDESLIRP</H1>
-Section: Library Functions Manual (3)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: Library Functions Manual (3)<BR>Updated: January 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 vdeslirp_open, vdeslirp_send, vdeslirp_recv, vdeslirp_fd, vdeslirp_close
 - simple API for slirp
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
-
-<P>
 
 #include *libvdeslirp.h*
 <P>
@@ -45,8 +40,6 @@ Link with -lvdeslirp.
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-<P>
-
 Slirp is a TCP/IP emulator.
 Slirp generates a virtual network using standard user privileges (no
 need for root access or CAP_NET_ADMIN).
@@ -58,99 +51,88 @@ The SlirpConfig structure is defined by libslirp and contains
 the following fields:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 typedef struct SlirpConfig {
-    /* Version must be provided */
-    uint32_t version;
-    /*
-     * Fields introduced in SlirpConfig version 1 begin
-     */
-    int restricted;
-    bool in_enabled;
-    struct in_addr vnetwork;
-    struct in_addr vnetmask;
-    struct in_addr vhost;
-    bool in6_enabled;
-    struct in6_addr vprefix_addr6;
-    uint8_t vprefix_len;
-    struct in6_addr vhost6;
-    const char *vhostname;
-    const char *tftp_server_name;
-    const char *tftp_path;
-    const char *bootfile;
-    struct in_addr vdhcp_start;
-    struct in_addr vnameserver;
-    struct in6_addr vnameserver6;
-    const char **vdnssearch;
-    const char *vdomainname;
-    /* Default: IF_MTU_DEFAULT */
-    size_t if_mtu;
-    /* Default: IF_MRU_DEFAULT */
-    size_t if_mru;
-    /* Prohibit connecting to 127.0.0.1:* */
-    bool disable_host_loopback;
-    /*
-     * Enable emulation code (*warning*: this code isn't safe, it is not
-     * recommended to enable it)
-     */
-    bool enable_emu;
-    /*
-     * Fields introduced in SlirpConfig version 2 begin
-     */
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Version&nbsp;must&nbsp;be&nbsp;provided&nbsp;*/
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;version;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;/*
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Fields&nbsp;introduced&nbsp;in&nbsp;SlirpConfig&nbsp;version&nbsp;1&nbsp;begin
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;restricted;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;bool&nbsp;in_enabled;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;in_addr&nbsp;vnetwork;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;in_addr&nbsp;vnetmask;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;in_addr&nbsp;vhost;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;bool&nbsp;in6_enabled;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;in6_addr&nbsp;vprefix_addr6;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;vprefix_len;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;in6_addr&nbsp;vhost6;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;char&nbsp;*vhostname;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;char&nbsp;*tftp_server_name;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;char&nbsp;*tftp_path;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;char&nbsp;*bootfile;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;in_addr&nbsp;vdhcp_start;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;in_addr&nbsp;vnameserver;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;in6_addr&nbsp;vnameserver6;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;char&nbsp;**vdnssearch;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;char&nbsp;*vdomainname;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Default:&nbsp;IF_MTU_DEFAULT&nbsp;*/
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;if_mtu;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Default:&nbsp;IF_MRU_DEFAULT&nbsp;*/
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;if_mru;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Prohibit&nbsp;connecting&nbsp;to&nbsp;127.0.0.1:*&nbsp;*/
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;bool&nbsp;disable_host_loopback;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;/*
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Enable&nbsp;emulation&nbsp;code&nbsp;(*warning*:&nbsp;this&nbsp;code&nbsp;isn't&nbsp;safe,&nbsp;it&nbsp;is&nbsp;not
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;recommended&nbsp;to&nbsp;enable&nbsp;it)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;bool&nbsp;enable_emu;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;/*
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Fields&nbsp;introduced&nbsp;in&nbsp;SlirpConfig&nbsp;version&nbsp;2&nbsp;begin
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
 } SlirpConfig;
-
-</PRE>
 
 </DL>
 <P>
 
-libvdeslirp provides helper functions to fill in the fields of
-this structure, see <A HREF="/#/man/man3/libvdeslirpcfg.3.html">libvdeslirpcfg</A>(3).
+libvdeslirp provides helper functions to fill in the fields
+of this structure, see <A HREF="/#/man/man3/libvdeslirpcfg.3.html">libvdeslirpcfg</A>(3).
 <P>
 
 Programs using libvdeslirp can send and receive packets using
 vdeslirp_send and vdeslirp_recv as if they were
 connected to host network (commonly the Internet) by a NAT/Masquerading
 router.
-vdeslirp_fd provides a valid file descriptor which can be used
-to wait for incoming packets (using select or poll) and
+vdeslirp_fd provides a valid file descriptor which can be
+used to wait for incoming packets (using select or poll) and
 vdeslirp_close terminates a slirp network created by
 vdeslirp_open.
 <A NAME="lbAE">&nbsp;</A>
 <H2>RETURN VALUE</H2>
 
-<P>
-
-vdeslirp_open returns the struct vdeslirp pointer in
-case of success.
+vdeslirp_open returns the struct vdeslirp pointer
+in case of success.
 NULL is returned otherwise.
 The return value of vdeslirp_open is the descriptor that must
 be passed as first argument to all the other functions of this man page.
-vdeslirp_send and vdeslirp_recv return the number of
-bytes sent or received, -1 in case of error.
+vdeslirp_send and vdeslirp_recv return the number
+of bytes sent or received, -1 in case of error.
 vdeslirp_fd returns a valid file descriptor which can be used
 to wait for incoming packets (using select or poll).
-vdeslirp_close returns zero in case of success, -1 in case of
-error.
+vdeslirp_close returns zero in case of success, -1 in case
+of error.
 In case of failure, errno is set to indicate the type of
 error.
 <A NAME="lbAF">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
-<P>
-
 <A HREF="/#/man/man3/libvdeslirpfwd.3.html">libvdeslirpfwd</A>(3), <A HREF="/#/man/man3/libvdeslirpcfg.3.html">libvdeslirpcfg</A>(3)
 <A NAME="lbAG">&nbsp;</A>
 <H2>BUGS</H2>
 
-<P>
-
 Bug reports should be addressed to *<A HREF="mailto:info@virtualsquare.org">info@virtualsquare.org</A>*
 <A NAME="lbAH">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli.
@@ -171,6 +153,6 @@ Project leader: Renzo Davoli.
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

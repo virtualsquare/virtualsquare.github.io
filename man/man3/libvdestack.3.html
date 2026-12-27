@@ -4,23 +4,18 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of LIBVDESTACK</TITLE>
 </HEAD><BODY>
 <H1>LIBVDESTACK</H1>
-Section: Library Functions Manual (3)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: Library Functions Manual (3)<BR>Updated: August 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
-
-<P>
 
 vde_addstack, vde_delstack, vde_stackcmd, vde_msocket - vde network
 namespace as a user library
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
 
-<P>
-
-#include *vdestack.h*
+#include &lt;<A HREF="file:///usr/include/vdestack.h">vdestack.h</A>&gt;
 <P>
 
 struct vdestack *vde_addstack(char *vdenet, char *ifname);
@@ -40,8 +35,6 @@ protocol);
 void vde_default_stack(struct vdestack *stack);
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
-
-<P>
 
 Libvdestack implements the idea of Internet of Threads through network
 namespaces.
@@ -81,8 +74,6 @@ Use NULL to undefine the default stack.
 <A NAME="lbAE">&nbsp;</A>
 <H2>RETURN VALUE</H2>
 
-<P>
-
 vde_addstack returns a struct vdestack pointer which is used
 as a descriptor and thus passed as an argument to the other functions of
 this library.
@@ -103,8 +94,6 @@ On success, vde_msocket returns a valid file descriptor.
 <A NAME="lbAF">&nbsp;</A>
 <H2>NOTES</H2>
 
-<P>
-
 Libvdestack fails if user namespaces have not been configured in the
 running kernel and enabled for users.
 In Debian the sysctl knob kernel.unprivileged_userns_clone
@@ -112,49 +101,38 @@ must be set to 1.
 <A NAME="lbAG">&nbsp;</A>
 <H2>EXAMPLE</H2>
 
-<P>
-
 The following excerpt of C code shows the use of libvdestack:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 ...
 int fd;
 int exit_status;
 struct vdestack *stack = vde_addstack(&quot;vde://&quot;, NULL);
 if (stack == NULL)
-    ... error management
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;...&nbsp;error&nbsp;management
 exit_status = vde_stackcmd(stack,
-          &quot;/bin/ip link set vde0 up;&quot;
-          &quot;/bin/ip addr add 10.0.0.1/24 dev vde0;&quot;
-          &quot;/bin/ip route add default via 10.0.0.254&quot;);
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;/bin/ip&nbsp;link&nbsp;set&nbsp;vde0&nbsp;up;&quot;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;/bin/ip&nbsp;addr&nbsp;add&nbsp;10.0.0.1/24&nbsp;dev&nbsp;vde0;&quot;
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;/bin/ip&nbsp;route&nbsp;add&nbsp;default&nbsp;via&nbsp;10.0.0.254&quot;);
 if (exit_status != 0)
-   ... error management
+<BR>&nbsp;&nbsp;&nbsp;...&nbsp;error&nbsp;management
 fd = vde_msocket(stack, AF_INET, SOCK_STREAM, 0);
-   ... fd can be used in any context in which a file descriptor returned by <A HREF="/#/man/man2/socket.2.html">socket</A>(2) can.
+<BR>&nbsp;&nbsp;&nbsp;...&nbsp;fd&nbsp;can&nbsp;be&nbsp;used&nbsp;in&nbsp;any&nbsp;context&nbsp;in&nbsp;which&nbsp;a&nbsp;file&nbsp;descriptor&nbsp;returned&nbsp;by&nbsp;<A HREF="/#/man/man2/socket.2.html">socket</A>(2)&nbsp;can.
 e.g. bind, accept, connect, read/write, send/recv ...
 vde_delstack(stack);
-
-</PRE>
 
 </DL>
 <A NAME="lbAH">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
-<P>
-
 <A HREF="/#/man/man2/socket.2.html">socket</A>(2), <A HREF="/#/man/man1/vde_plug.1.html">vde_plug</A>(1)
 <A NAME="lbAI">&nbsp;</A>
 <H2>BUGS</H2>
 
-<P>
-
 Bug reports should be addressed to <A HREF="mailto:info@virtualsquare.org">info@virtualsquare.org</A>
 <A NAME="lbAJ">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli.
@@ -177,6 +155,6 @@ Project leader: Renzo Davoli.
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>

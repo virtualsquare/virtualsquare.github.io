@@ -4,31 +4,24 @@ Content-type: text/html; charset=UTF-8
 <HTML><HEAD><TITLE>Man page of VUSTACK</TITLE>
 </HEAD><BODY>
 <H1>VUSTACK</H1>
-Section: General Commands Manual (1)<BR>Updated: December 2022<BR><A HREF="#index">Index</A>
+Section: General Commands Manual (1)<BR>Updated: November 2024<BR><A HREF="#index">Index</A>
 <A HREF="/#/man/index">Return to Main Contents</A><HR>
-
 
 <A NAME="lbAB">&nbsp;</A>
 <H2>NAME</H2>
 
-<P>
-
 vustack - set the default networking stack
 <A NAME="lbAC">&nbsp;</A>
 <H2>SYNOPSIS</H2>
-
-<P>
 
 vustack [options ...]
 stack command [args]
 <A NAME="lbAD">&nbsp;</A>
 <H2>DESCRIPTION</H2>
 
-<P>
-
 vunet is the VUOS module for networking virtualization.
 Networking stacks can be loaded using <A HREF="/#/man/man1/vumount.1.html">vumount</A>(1) and are
-indentified by a pathname: the mount point.
+identified by a pathname: the mount point.
 vustack selects the stack to use among those available;
 command runs using the stack selected vustack.
 <A NAME="lbAE">&nbsp;</A>
@@ -52,17 +45,12 @@ print the list of protocol families object of the stack selection.
 <A NAME="lbAF">&nbsp;</A>
 <H2>EXAMPLES</H2>
 
-<P>
-
 Load vunet and mount a stack:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vu_insmod vunet
 $ vumount -t vunetvdestack vde:// /dev/net/vde
-
-</PRE>
 
 </DL>
 <P>
@@ -70,15 +58,12 @@ $ vumount -t vunetvdestack vde:// /dev/net/vde
 Run ip link using the stack mounted in /dev/net/vde:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vustack /dev/net/vde ip link
 1: lo: *LOOPBACK* mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/loopback&nbsp;00:00:00:00:00:00&nbsp;brd&nbsp;00:00:00:00:00:00
 2: vde0: *BROADCAST,MULTICAST* mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
-    link/ether 5a:1e:97:fa:ab:a3 brd ff:ff:ff:ff:ff:ff
-
-</PRE>
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;link/ether&nbsp;5a:1e:97:fa:ab:a3&nbsp;brd&nbsp;ff:ff:ff:ff:ff:ff
 
 </DL>
 <P>
@@ -87,13 +72,10 @@ Run ip link set vde0 up selecting /dev/net/vde only for the
 families supported by vunetvdestack:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vustack -s -v /dev/net/vde ip link set vde0 up
 Using /dev/net/vde for the following address families:
-    <A HREF="/#/man/man2/inet.2.html">inet</A>(2) inet6(10) netlink(16) packet(17)
-
-</PRE>
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;<A HREF="/#/man/man2/inet.2.html">inet</A>(2)&nbsp;inet6(10)&nbsp;netlink(16)&nbsp;packet(17)
 
 </DL>
 <P>
@@ -101,28 +83,21 @@ Using /dev/net/vde for the following address families:
 mount a null stack and use it to disable netlink:
 <DL COMPACT>
 <DT><DD>
-<PRE>
 
 $ vumount -t vunetnull vde:// /dev/net/null
 $ exec vustack -f netlink -v /dev/net/null bash
 Using /dev/net/null for the following address families:
-    netlink(16)
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;netlink(16)
 $ ip addr
 Cannot open netlink socket: Address family not supported by protocol
-
-</PRE>
 
 </DL>
 <A NAME="lbAG">&nbsp;</A>
 <H2>SEE ALSO</H2>
 
-<P>
-
 <A HREF="/#/man/man1/umvu.1.html">umvu</A>(1), <A HREF="/#/man/man1/vumount.1.html">vumount</A>(1)
 <A NAME="lbAH">&nbsp;</A>
 <H2>AUTHOR</H2>
-
-<P>
 
 VirtualSquare.
 Project leader: Renzo Davoli
@@ -143,6 +118,6 @@ Project leader: Renzo Davoli
 This document was created by
 <A HREF="/cgi-bin/man/man2html">man2html</A>,
 using the manual pages.<BR>
-Time: 15:22:07 GMT, November 27, 2023
+Time: 14:42:12 GMT, December 27, 2026
 </BODY>
 </HTML>
