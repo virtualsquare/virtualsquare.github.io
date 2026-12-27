@@ -1,5 +1,21 @@
 ## News
 
+VUOS 0.10.0 (2026 December):
+
+* `vufuse` supports FUSE 3 only (libfuse 3.17 API): it loads file system submodules built
+with libfuse 3.12 or later.
+* `vufuse2fs` (ext2/3/4, based on `fuse2fs` of e2fsprogs) replaces `vufuseext2`.
+* `fuse`, the virtual `/dev/fuse` for unmodified FUSE daemons, is more robust and up to ten
+times faster (see [FUSE performance](/internals/fuse_performance.md)).
+* `vumount -t` *module*`.`*program* runs the program, e.g. `vumount -t fuse.fuse2fs image /mnt`
+starts the `fuse2fs` daemon. `vumount` explains why a mount fails.
+* `mount`(8) works in `umvu`, also for users (see [the mount command is a censor](/vbetter/freemount.md)).
+* `umvu`: virtual file systems behave more closely as Linux (path resolution, error codes
+of link, rename, unlink, rmdir, mkdir, `O_TMPFILE`, FIFOs, close-on-exec and non-blocking
+flags), blocked system calls cost less.
+
+---
+
 Libvpoll kernel module: compatibility with Linux 6.4 (2023 June)
 
 Porting of VUOS to RiscV (2023 April)
