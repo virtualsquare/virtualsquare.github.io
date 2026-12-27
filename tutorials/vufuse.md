@@ -121,7 +121,7 @@ AUTOEXEC.BAT  COMMAND.COM  FDCONFIG.SYS  FDSETUP  KERNEL.SYS  SETUP.BAT
 ```
 ...
 ```
-$$ vuumount/mnt
+$$ vuumount /mnt
 ```
 
 ## vufusearchive: iso, tar, zip (including compressed archives)
