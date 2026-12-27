@@ -132,11 +132,11 @@ archive (mount it read-only, `-o ro`, as in the following examples,
 unless you have a backup copy).
 See its [repository](https://github.com/virtualsquare/vufusearchive).
 
-In this example the iso image `alpine-virt-3.12.0_rc5-x86_64.iso` is mounted on `/mnt`:
+In this example the iso image `alpine-virt-3.12.0-x86_64.iso` is mounted on `/mnt`:
 
 ```bash
 $$ vu_insmod vufuse
-$$ vumount  -t vufusearchive -o ro /home/user/alpine-virt-3.12.0_rc5-x86_64.iso /mnt
+$$ vumount  -t vufusearchive -o ro /home/user/alpine-virt-3.12.0-x86_64.iso /mnt
 $$ ls /mnt
 apks  boot  efi
 ```

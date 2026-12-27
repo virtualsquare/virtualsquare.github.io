@@ -95,8 +95,13 @@ $$ fuse2fs -o ro /home/user/BusyBox-1.21.1-amd64-root_fs /mnt
 Mounting read-only.
 $$ ls /mnt
 bin  dev  etc  linuxrc  lost+found  proc  root  sbin  sys  usr
+$$ vuumount /mnt
 $$
 ```
+
+Note: the FUSE daemon (here `fuse2fs`) is a process running under `umvu`: unmount the
+file system before leaving the `umvu` session, otherwise `umvu` waits for the
+daemon to terminate.
 
 ## fusefatfs: FAT12, FAT16, FAT32 and exFAT.
 
@@ -168,6 +173,25 @@ dev   home   lib             libx32  mnt         root  srv   usr  vmlinuz.old
 ```
 $$ vuumount /mnt
 ```
+## `vumount` and `mount`: file system type `fuse.`*daemon*
+
+As it happens for the FUSE support of the Linux kernel, a FUSE file system can be
+mounted by `mount` or `vumount` using the file system type `fuse.`*daemon*:
+the daemon is started with the source, the mount point and the options.
+e.g.:
+
+```bash
+$$ vu_insmod fuse
+$$ vumount -t fuse.fuse2fs -o ro /home/user/BusyBox-1.21.1-amd64-root_fs /mnt
+$$ ls /mnt
+bin  dev  etc  linuxrc  lost+found  proc  root  sbin  sys  usr
+$$ vuumount /mnt
+$$ mount -t fuse.fuse2fs -o ro /home/user/BusyBox-1.21.1-amd64-root_fs /mnt
+$$ ls /mnt
+bin  dev  etc  linuxrc  lost+found  proc  root  sbin  sys  usr
+$$ vuumount /mnt
+```
+
 ## Other file system types
 
 Any FUSE file system implementation should work on VUOS using this module.

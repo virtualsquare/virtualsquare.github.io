@@ -4,9 +4,9 @@ the mount command is a *censor*
 # The problem
 
 The standard utility `mount`(8) as  well as the `mount` applet of busybox
-deny the mount operation if the `euid` of the caller is not root.
+used to deny the mount operation if the `euid` of the caller is not root.
 
-Both tools do not run the `mount`(2) system call if started by a user 
+Both tools did not run the `mount`(2) system call if started by a user
 (if there is the `-t` option).
 
 Why? This is not a security feature, it is the system call which has to deny
@@ -16,13 +16,18 @@ space code is easily circunventable by writing another program.
 In the contrary this miopic implementation choice make `mount` unsuitable for
 virtual mount in `umvu`.
 
-The output of `mount` is:
+Recent versions of `mount`(8) (util-linux) do not have this check any more: the system call
+decides. In `umvu` they work also for users:
 ```bash
+$ vu_insmod vufuse
 $ mount -t vufuse2fs /tmp/linux.img /mnt
-mount: only root can use "--types" option
+$ ls /mnt
+bin  dev  etc  linuxrc  lost+found  proc  root  sbin  sys  usr
+$ vuumount /mnt
 ```
+(`umount`(8) still refuses to unmount virtual file systems mounted by users, use `vuumount`).
 
-instead `busybox mount` returns:
+`busybox mount` still returns:
 ```bash
 $ busybox mount -t vufuse2fs /tmp/linux.img /mnt
 mount: permission denied (are you root?)
@@ -42,6 +47,10 @@ $ vu_insmod unrealuidgid
 $ vusu -
 # mount -t vufuse2fs /tmp/linux.img /mnt
 ```
+
+Note: `busybox mount` tries to set up a loop device when the source is a file:
+as a fake root it can mount virtual block devices (e.g. those provided by
+[vudev](/tutorials/vudev.md)), not file system images.
 
 # Please
 

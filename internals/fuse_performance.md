@@ -30,7 +30,7 @@ The same file system implementation, `fuse2fs` from e2fsprogs, runs in all the c
 
 - File system: ext4 image of 1 GB, no journal.
 - Host: Linux 6.12 (Debian 13), libfuse 3.17.
-- VUOS: devel branch, December 2026.
+- VUOS: 0.10.0.
 - Each workload was run 3 times; the tables show the median.
 
 Workloads:
